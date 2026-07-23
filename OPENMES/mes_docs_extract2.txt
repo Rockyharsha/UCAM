@@ -1,0 +1,332 @@
+﻿============================================================
+FILE: SAP_PowerBI_Integration_Report_v2.docx
+============================================================
+Technical Integration Proposal
+Integrating SAP S/4HANA with Microsoft Power BI for Advanced Visualizations
+1. Overview: SAP S/4HANA vs. Power BI
+It is a common misconception that SAP S/4HANA and Power BI are competitors. In reality, they are two different parts of the data ecosystem. SAP S/4HANA is an ERP (Enterprise Resource Planning) system designed to run daily business transactions, while Power BI is a Business Intelligence tool designed to visualize and analyze that data.
+Feature
+SAP S/4HANA (The Source)
+Power BI (The View)
+Primary Role
+Transactional (ERP)
+Analytical (BI)
+Data Focus
+Data Creation and Processing
+Data Storytelling & Trends
+Typical Users
+Accountants, Engineers, Ops
+Managers, Data Scientists
+2. Main Integration Methods
+Connecting to SAP Business Warehouse (BW)
+This is the go-to method for accessing data from traditional SAP data warehouses.
+Open the Data Connector:┬áIn Power BI Desktop, go to the "Home" tab on the ribbon, click┬áGet data, and then select┬áMore....
+Find the SAP Connector:┬áIn the search box, type "SAP" to filter the list of connectors. Select either┬áSAP Business Warehouse Application Server┬áor┬áSAP Business Warehouse Message Server┬ábased on the information from your IT team. Click┬áConnect.
+Enter Server Details:┬áFill in the connection details for your SAP BW system.
+Server:┬áThe IP address or hostname of your SAP server.
+System number:┬áA two-digit number identifying the instance.
+Client ID:┬áA three-digit number specifying the client in SAP.
+Choose Your Data Connectivity Mode:┬áThis is a critical decision that impacts your report's performance and data freshness.
+Import:┬áThis mode copies the data from SAP and stores it inside your Power BI file (.pbix). Dashboards built this way are very fast, but the data is only as fresh as the last refresh. It's great for smaller datasets or reports that don't need real-time data.
+DirectQuery:┬áThis mode leaves the data in SAP. Each time you interact with a visual (e.g., click a filter), Power BI sends a query back to SAP to get the result. Your data is always live, but performance can be slower, depending on the complexity of your report and the SAP system's load.
+Authenticate:┬áPower BI will prompt you for your SAP username and password. Enter your credentials and click┬áConnect.
+Navigate and Select Data:┬áOnce connected, the┬áNavigator┬áwindow will appear. Here, you can browse through the InfoProviders, Cubes, and BEx Queries available to you. Search or navigate to the objects containing the data you need, check the boxes next to them, and click┬áLoad┬áto bring them into your model or┬áTransform Data┬áto open them in the Power Query Editor for cleaning and shaping first.
+Connecting to an SAP HANA Database
+The process for connecting to an SAP HANA database is a bit more direct and is common for users with S/4HANA or other HANA-based platforms.
+Open the Data Connector:┬áIn Power BI Desktop, go to┬áGet data┬á>,┬áMore....
+Find the SAP HANA Connector:┬áSelect the┬áDatabase┬ácategory or use the search bar to find and select┬áSAP HANA database, then click┬áConnect.
+Enter Server Details:┬áIn the server field, enter the server name and port number in the following format:┬áservername:port. For example:┬ásaphanaserver:30015.
+Choose Connectivity Mode:┬áJust like with SAP BW, you'll need to choose between┬áImport┬áand┬áDirectQuery. DirectQuery is particularly powerful with SAP HANA due to its performance, allowing for highly interactive, real-time dashboards.
+Authenticate:┬áUnder the "Database" tab for authentication, enter your SAP HANA database username and password. Click┬áConnect.
+Navigate and Select Your Data:┬áThe┬áNavigator┬áwindow will show you the tables and analytical views (models) available. It's often best practice to connect to pre-built analytical or calculation views, as these are optimized for reporting, rather than connecting directly to raw tables. Select the objects you need and click┬áLoad┬áor┬áTransform Data.
+Method A: SAP HANA Database Connector (High Performance)
+This method connects Power BI directly to the database. It is best for real-time reporting and handling millions of rows of data.
+Use the SAP BW Connector
+Follow these steps to install and connect to data with the SAP BW Connector.
+Prerequisite
+Implementation 2.0 of the SAP Connector requires the SAP .NET Connector 3.0 or 3.1. You can download the┬áSAP .NET Connector 3.0 or 3.1┬áfrom SAP. Access to the download requires a valid S-user sign-in.
+The .NET Framework connector comes in 32-bit and 64-bit versions. Choose the version that matches your Power BI Desktop installation version.
+When you install, in┬áOptional setup steps, make sure you select┬áInstall assemblies to GAC.
+Connect to SAP BW data in Power BI Desktop
+To connect to SAP BW data by using the SAP BW Connector, follow these steps:
+In Power BI Desktop, select┬áGet data.
+On the┬áGet Data┬áscreen, select┬áDatabase, and then select either┬áSAP Business Warehouse Application Server┬áor┬áSAP Business Warehouse Message Server.
+Select┬áConnect.
+On the next screen, enter server, system, and client information, and whether to use┬áImport┬áor┬áDirectQuery┬áconnectivity method. For detailed instructions, see:
+Connect to an SAP BW Application Server from Power Query Desktop
+Connect to an SAP BW Message Server from Power Query Desktop
+3)Select Connect.
+4)On the next screen, enter server, system, and client information, and whether to use Import or DirectQuery connectivity method. For detailed instructions, see:
+Connect to an SAP BW Application Server from Power Query Desktop
+Connect to an SAP BW Message Server from Power Query Desktop
+5)Select┬áOK┬áto establish the connection.
+6)Provide any necessary authentication data and select┬áConnect. 
+7)If you didn't specify a custom MDX statement, the┬áNavigator┬áscreen shows a list of all cubes available on the server. You can drill down and select items from the available cubes, including dimensions and measures. Power BI shows queries and cubes that the┬áOpen Analysis Interfaces┬áexpose.
+When you select one or more items from the server, the┬áNavigator┬áshows a preview of the output table.
+The┬áNavigator┬ádialog also provides the following display options:
+Only selected items. By default,┬áNavigator┬ádisplays all items. This option is useful to verify the final set of items you select. Alternatively, you can select the column names in the preview area to view the selected items.
+Enable data previews. This value is the default, and displays data previews. Deselect this option to reduce the number of server calls by no longer requesting preview data.
+Technical names. SAP BW supports user-defined┬átechnical names┬áfor objects within a cube. Cube owners can expose these friendly names for cube objects, instead of exposing only the physical names for the objects.After you select all the objects you want, choose one of the following options:
+Load┬áto load the entire set of rows for the output table into the Power BI Desktop data model. The┬áReport┬áview opens. You can begin visualizing the data, or make further modifications by using the┬áTable┬áor┬áModel┬áviews.
+Transform Data┬áto open┬áPower Query Editor┬áwith the data. You can specify more data transformation and filtering steps before you bring the entire set of rows into the Power BI Desktop data model.
+The┬áNavigator┬ádialog also provides the following display options:
+Only selected items. By default,┬áNavigator┬ádisplays all items. This option is useful to verify the final set of items you select. Alternatively, you can select the column names in the preview area to view the selected items.
+Enable data previews. This value is the default, and displays data previews. Deselect this option to reduce the number of server calls by no longer requesting preview data.
+Technical names. SAP BW supports user-defined┬átechnical names┬áfor objects within a cube. Cube owners can expose these friendly names for cube objects, instead of exposing only the physical names for the objects.After you select all the objects you want, choose one of the following options:
+Load┬áto load the entire set of rows for the output table into the Power BI Desktop data model. The┬áReport┬áview opens. You can begin visualizing the data, or make further modifications by using the┬áTable┬áor┬áModel┬áviews.
+Transform Data┬áto open┬áPower Query Editor┬áwith the data. You can specify more data transformation and filtering steps before you bring the entire set of rows into the Power BI Desktop data model.
+Along with data from SAP BW cubes, you can also import data from a wide range of other data sources in Power BI Desktop, and combine them into a single report. This ability presents many interesting scenarios for reporting and analytics on top of SAP BW data.
+Method B: OData Feed
+OData is a web-based protocol. This is the preferred method for cloud-based reporting as it respects the business logic and security already built into SAP.
+3. Step-by-Step: Connecting via OData Feed
+Step 1: Identify the Service URL in SAP. This usually looks like: https://[Host]/sap/opu/odata/sap/[Service_Name].
+Step 2: Open Power BI Desktop and click on 'Get Data' in the Home ribbon.
+Step 3: Select 'Other' and then 'OData Feed'.
+Step 4: Paste your URL into the dialog box.
+Step 5: Enter your SAP Login credentials (Basic Authentication) when prompted.
+OData-Service implementation
+The GetEntitySet-method must be implemented in the data provider class. For our customer service example it could look like:
+CLASS zcustomer_dpc_ext DEFINITION
+  PUBLIC
+  INHERITING FROM zcustomer_dpc
+  CREATE PUBLIC .
+PUBLIC SECTION.
+PROTECTED SECTION.
+METHODS customerset_get_entityset REDEFINITION.
+PRIVATE SECTION.
+ENDCLASS.
+CLASS ZCUSTOMER_DPC_EXT IMPLEMENTATION.
+* ---------------------------------------------------------------------------------------+
+* | Instance Protected Method ZCUSTOMER_DPC_EXT->CUSTOMERSET_GET_ENTITYSET
+* +-------------------------------------------------------------------------------------------------+
+* | [--->] IV_ENTITY_NAME TYPE STRING
+* | [--->] IV_ENTITY_SET_NAME TYPE STRING
+* | [--->] IV_SOURCE_NAME TYPE STRING
+* | [--->] IT_FILTER_SELECT_OPTIONS TYPE /IWBEP/T_MGW_SELECT_OPTION
+* | [--->] IS_PAGING TYPE /IWBEP/S_MGW_PAGING
+* | [--->] IT_KEY_TAB TYPE /IWBEP/T_MGW_NAME_VALUE_PAIR
+* | [--->] IT_NAVIGATION_PATH TYPE /IWBEP/T_MGW_NAVIGATION_PATH
+* | [--->] IT_ORDER TYPE /IWBEP/T_MGW_SORTING_ORDER
+* | [--->] IV_FILTER_STRING TYPE STRING
+* | [--->] IV_SEARCH_STRING TYPE STRING
+* | [--->] IO_TECH_REQUEST_CONTEXT TYPE REF TO /IWBEP/IF_MGW_REQ_ENTITYSET(optional)
+* | [<---] ET_ENTITYSET TYPE ZCUSTOMER_MPC=>TT_CUSTOMER
+* | [<---] ES_RESPONSE_CONTEXT TYPE /IWBEP/IF_MGW_APPL_SRV_RUNTIME=>TY_S_MGW_RESPONSE_CONTEXT
+* | [!CX!] /IWBEP/CX_MGW_BUSI_EXCEPTION
+* | [!CX!] /IWBEP/CX_MGW_TECH_EXCEPTION
+* +--------------------------------------------------------------------------------------
+METHOD customerset_get_entityset.
+DATA(osql_where_clause) = io_tech_request_context->get_osql_where_clause( ).
+SELECT * FROM kna1
+WHERE (osql_where_clause)
+INTO CORRESPONDING FIELDS OF TABLE @et_entityset.
+ENDMETHOD.
+ENDCLASS.
+5. Recommendation
+For our data science requirements at Ascent Circuits, I recommend using the OData Feed method initially for its ease of setup. If we encounter performance bottlenecks with larger datasets, we should switch to the SAP HANA Database Connector.
+
+============================================================
+FILE: MES Deployment Discussion and Planning.docx
+============================================================
+Strategic Architecture, Lifecycle Deployment, and Enterprise Integration of Manufacturing Execution Systems in Advanced Printed Circuit Board Fabrication
+1. Macro-Industrial Context and Strategic Imperatives
+The global printed circuit board (PCB) and electronics manufacturing services (EMS) industries are undergoing a structural paradigm shift, transitioning from labor-intensive, disconnected production lines to fully autonomous, data-driven smart factories. This transformation is necessitated by the increasing complexity of electronic components, specifically the demand for multi-layer, high-density interconnect (HDI), and flexible PCBs required by the telecommunications, automotive, aerospace, and high-performance computing sectors.1 As global technology supply chains restructure, the capacity to deliver zero-defect manufacturing at massive scale requires an absolute convergence of Information Technology (IT) and Operational Technology (OT).
+In this context, the strategic dialogue surrounding the deployment of a state-of-the-art Manufacturing Execution System (MES) involves meticulous planning, cross-border technological partnerships, and profound architectural transformation. For a large-scale PCB manufacturerΓÇösuch as India's Ascent Circuits, which is undertaking a massive capacity expansion via a Γé╣1,100 crore investment in a Hosur-based multi-layer and HDI PCB facility following its acquisition by Amber EnterprisesΓÇöthe integration of an advanced MES is not merely an IT upgrade; it is the foundational infrastructure for digital manufacturing and supply chain autonomy under national initiatives like Atmanirbhar Bharat.2
+To achieve semiconductor-grade precision in PCB fabrication, enterprises are increasingly collaborating with specialized software providers. Glorysoft (Shanghai) Co., Ltd., a leading provider of intelligent manufacturing software solutions, has successfully translated its highly rigorous 300mm wafer FAB MES architecture to the pan-semiconductor and PCB sectors.6 Through its international subsidiaries, such as Ronna Systems Pte. Ltd. operating in Singapore and Malaysia, the organization facilitates global technology transfers, localized engineering support, and capacity building for international clients.7 The deployment of such systems mandates a rigorous, multi-phased approach, demanding profound synchronization between executive management, local IT departments, and international vendor deployment teams.
+2. Analysis of Pre-Deployment Scheduling and Cross-Border Workshops
+The complex reality of deploying a pan-enterprise MES is heavily dependent on rigorous pre-deployment planning, blueprinting, and cross-border collaboration. When enterprise IT managers and OT leadership travel to regional technical hubsΓÇösuch as MalaysiaΓÇöto interface with vendor engineering teams like Glorysoft and Ronna Systems, the agenda is dominated by highly specific architectural and procedural alignments.7 Based on standard project management documentation for such deployments, a detailed analysis of the pre-deployment IT schedule reveals the granular complexities involved in translating theoretical software capabilities into physical factory execution.
+Project management schedules for these deployments utilize comprehensive Gantt-style tracking to monitor overlapping dependencies. An analysis of the specific pre-deployment tracking data for the Ascent Circuit project, led by Ronna Systems integration experts, illustrates the critical phases that precede physical software installation. The schedule highlights sequential workshops dedicated to Quality Management Systems (QMS), Equipment Automation Programs (EAP), and core MES functionalities.
+A critical component of this pre-deployment phase is the "QMS Blueprinting" and subsequent procedural workshops. The integration of Failure Mode and Effects Analysis (FMEA), the 8D (Eight Disciplines) problem-solving methodology, and comprehensive document control into the MES architecture is paramount. The IT and MES managers must map these existing quality control procedures into the digital logic of the software. If a defect is detected on the shop floor, the system must autonomously trigger an 8D workflow, locking the affected material lot from further processing until root-cause analysis is documented and corrective actions are validated within the system architecture.
+Furthermore, the IT scheduling highlights the immense technical challenges of cross-border software staging. Prior to the localized deployment of the development server, the IT department must establish secure Virtual Private Network (VPN) tunnels to the vendor's primary servers in China. This "Plan B" VPN approach allows the local manufacturing team to access demo versions of the MES and QMS platforms while the localized, on-premise infrastructure is still being provisioned. This phase is highly iterative; IT engineers routinely encounter latency, firewall, and data-routing issues when accessing foreign staging servers, necessitating rigorous troubleshooting to stabilize the demo environment.
+Simultaneously, the preparation for the physical workshops involves localizing the software interfaces and installation manuals into English, ensuring that shop-floor operators and local IT staff can interact with the system without linguistic friction. The planning schedule also indicates targeted preparations for the EAP Workshop, explicitly aiming to map the communication protocols for approximately 80 different types of manufacturing equipment. This requires a comprehensive inventory of legacy and modern machinery, assessing which machines support native industrial protocols and which will require hardware gateways to interface with the central data hub.
+Pre-Deployment Phase
+Primary Objective
+Critical IT and Management Actions
+Deliverables and Milestones
+Strategic Blueprinting
+Define business logic, quality frameworks (FMEA, 8D), and document control workflows.
+Map physical operational procedures to digital workflows; define system access hierarchies and roles.
+Approved System Blueprint; Finalized QMS and MES logic documentation.
+Remote Staging & Demo Validation
+Provide early system access to key stakeholders for validation and feedback prior to on-premise installation.
+Establish secure VPN tunneling to vendor development servers; execute latency and packet-loss troubleshooting; validate localized UI/UX.
+Stable remote demo environment; User interface localization approval.
+Equipment Capability Auditing
+Assess the connectivity readiness of the physical manufacturing floor.
+Catalog equipment types (e.g., CNC drills, SMT placers, wet process baths); identify required communication protocols (SECS/GEM, CFX, Modbus).
+Comprehensive EAP integration matrix; Gateway hardware procurement list.
+Physical Workshops & Alignment
+Finalize system architecture and deployment logistics through intensive, in-person stakeholder alignment.
+Finalize English installation manuals; conduct questionnaire sessions to capture edge-case manufacturing scenarios.
+Completed physical workshops; Finalized project execution timeline.
+3. The Comprehensive MES Software Development and Deployment Lifecycle
+The implementation of an enterprise-class MES across a sprawling, highly automated PCB manufacturing plant constitutes a massive IT and operational technology (OT) endeavor. It requires a specialized Software Development Life Cycle (SDLC) adapted specifically for mission-critical industrial environments. The IT department's schedule for such an undertaking typically spans 12 to 18 months, meticulously phased to minimize production disruption while ensuring absolute data integrity.
+The deployment is ideally managed by a centralized Center of Excellence (CoE) team comprising local IT architects, physical process engineers, quality control specialists, and the software vendor's deployment experts.11 To maximize the benefits of a multisite MES system, this team assesses best practices and accommodates the diverse, unique needs of different manufacturing sites without compromising the overarching standardization goals.11
+The full product life cycle for deploying an advanced MES follows a structured, multi-dimensional trajectory. The initial phase involves profound Master Data Management (MDM) definition. According to industrial data standards, master data represents the uniform set of identifiers and extended attributes describing the core entities of the enterprise.12 For electronics and PCB manufacturers, this includes highly complex Bill of Materials (BOMs), CAD, ECAD, and EDA files, routing definitions, chemical recipes, tool specifications, and physical materials.12 The primary challenge resolved in this phase is establishing a system that allows for easy revision of these master data elements while ensuring strict change control is enforced across all new versions, preventing the accidental deployment of obsolete manufacturing instructions.12
+Following data definition, the IT teams collaborate on the architectural template creation. Advanced platforms utilize an Intelligent Data Engine Platform (iDEP) alongside low-code/no-code monolithic retrospective build environments.13 This low-code architecture permits the rapid adaptation of routing rules, user interfaces, and reporting dashboards without requiring deep structural reprogramming of the core application.14 This phase finalizes the hardware requirements, virtual machine provisioning, database schema designs, and high-availability disaster recovery protocols for the server-side infrastructure.
+The third phase transitions into deep enterprise integration. The MES must be systematically connected to the broader enterprise ecosystem, primarily the Enterprise Resource Planning (ERP) system, to facilitate automated production scheduling and material consumption tracking.15 Simultaneously, the OT teams execute the physical and logical connection of shop floor machinery, installing Programmable Logic Controllers (PLCs), edge computing gateways, and configuring network protocols across all production zones.17
+The final stages preceding full deployment rely on exhaustive validation protocols. Factory Acceptance Testing (FAT) is conducted in a simulated, non-production environment to test edge-case scenarios, massive data load capacities, and catastrophic failure recovery. Subsequently, User Acceptance Testing (UAT) involves shop floor operators and process engineers utilizing the system in a controlled, localized pilot line to validate usability and workflow accuracy. Upon successful completion of these tests, the system transitions to the "Go-Live" phase, executing a phased cutover of production shifts. This is immediately followed by a Hypercare period, where a dedicated task force of IT and MES managers remains on standby to instantly resolve operational friction, finalize user training, and optimize system performance in a live environment.
+SDLC Phase
+IT Department Responsibilities
+MES / OT Management Responsibilities
+Key Technological Tools
+1. Requirements & Master Data Mapping
+Provision staging databases; establish initial network security protocols.
+Define BOM structures, routing logic, recipes, and quality inspection criteria.
+MDM software, ERP data export utilities, Process modeling software.
+2. Architectural Template Design
+Configure virtual machines, load balancers, and low-code platform foundations.
+Design custom UI/UX for operator terminals; define logic for specific production areas.
+iDEP platforms, Low-code development environments, Database management systems.
+3. Enterprise Systems Integration
+Develop APIs, configure Web Services, establish SAP BAPI/RFC connections.
+Validate data flow accuracy between financial planning and physical execution.
+Middleware (SAP PO/Integration Suite), SOAP/REST API testing tools.
+4. Equipment & Fleet Automation
+Deploy Wi-Fi/5G infrastructure; install edge servers and gateway hardware.
+Map machine signals to specific data variables; define AGV routing rules.
+SECS/GEM simulators, CFX brokers, PLC programming interfaces.
+5. Comprehensive Validation (FAT/UAT)
+Execute load testing, penetration testing, and disaster recovery drills.
+Run simulated production orders; validate operator interactions and error handling.
+Automated software testing suites, Network monitoring tools.
+6. Go-Live and Hypercare
+Monitor server telemetry, database query performance, and network latency.
+Provide direct operator support; adjust routing logic based on real-world anomalies.
+Application Performance Monitoring (APM), IT Service Management (ITSM) ticketing.
+4. Enterprise Architecture: Server-Side Infrastructure and SAP Integration
+A critical component of the dialogue between PCB manufacturing executives and an MES provider like Glorysoft is the underlying data architecture. The MES does not exist in a vacuum; it acts as the execution layer situated precisely between the top-floor Enterprise Resource Planning (ERP) systems and the shop-floor operational technologies.15 The integrity, speed, and reliability of this server-side architecture determine the entire factory's operational capability.
+4.1 Server-Side Infrastructure and High-Availability Clusters
+Advanced MES platforms designed for the pan-semiconductor and high-end PCB sectors rely on an immensely robust server architecture. Modern deployments leverage intelligent data engines to handle the massive, continuous influx of time-series data generated by hundreds of connected machines.13 The server-side environment must process thousands of transactions per second, ensuring zero latency in automated routing decisions, robotic arm actuation, and quality control gating.
+To achieve this, the infrastructure is deployed on scalable virtualized environments or advanced enterprise cloud platforms. Industrial facilities are increasingly migrating from traditional hypervisors to specialized platformsΓÇösuch as SmartX Enterprise Cloud Platform (ECP)ΓÇöto host core applications including MES, SAP staging environments, and office automation tools.20 These platforms utilize native hypervisors to ensure seamless migration of business services and provide centralized management via platforms like CloudTower, which significantly enhances operational efficiency.20 High-Availability (HA) clustering is an absolute mandate; the architecture must ensure that even in the event of a catastrophic localized hardware failure, virtual machines instantly failover to redundant nodes, guaranteeing that the manufacturing process is not interrupted. A system failure resulting in a loss of state could result in the destruction of millions of dollars of highly sensitive WIP materials.20
+4.2 Methodologies for SAP ERP Integration
+The integration between the MES and SAP is the central nervous system of the digital factory. It ensures that strategic production schedules created in the ERP are executed flawlessly on the floor, and that granular material consumption, precise yield rates, and financial data are accurately reported back to the enterprise layer for real-time cost accounting.15 The IT department must design this integration utilizing a blend of legacy and modern SAP protocols, balancing tight, highly responsive data coupling with "clean core" architectural principles.21
+For deep, synchronous integration, Remote Function Calls (RFC) and Business Application Programming Interfaces (BAPIs) are heavily utilized. These provide direct, real-time access to business objects within the SAP ERP core.21 For instance, when the MES requires immediate validation of material availability before initiating a production run, or needs to trigger a goods receipt posting to instantly update inventory levels, it executes a BAPI call.21 In the SAP system, configuring this requires setting up TCP/IP connections in transaction SM59. The MES acts as a registered RFC-Server at the SAP Gateway, utilizing a unique Program ID. The sending system uses this same ID to identify the RFC-Server, allowing for highly secure, case-sensitive, bidirectional communication.22
+Conversely, for asynchronous data transfersΓÇöparticularly the bulk replication of Master DataΓÇöIntermediate Documents (IDocs) are the industry standard.22 When a new multi-layer PCB design is finalized by engineering or a new raw material batch is created in SAP, an IDoc is generated and pushed to the MES. This structured, platform-agnostic text-file format allows the MES to parse the XML payload and update its local master data repositories without requiring a continuous, sustained connection to the ERP, thereby preventing network bottlenecks during massive data updates.22
+As manufacturing IT evolves, there is a distinct paradigm shift toward decoupling middleware via Web Services (SOAP or RESTful APIs). Using SAP Process Orchestration (PO) or SAP Integration Suite, the IT team configures precise sender and receiver communication channels.21 The MES queries these Web Services via standardized XML payloads to retrieve production orders and transmit consumption data. This methodology aligns perfectly with SAP's "Clean Core" modernization approach. By abstracting the integration layer, organizations ensure that legacy BAPI logic does not heavily customize the ERP core, thereby facilitating vastly easier upgrades to systems like SAP S/4HANA in the future while maintaining seamless interoperability with external applications.21
+4.3 Data Staging and Digital Twin Simulation
+To prevent the high-velocity, high-volume data of the factory floor from overwhelming the SAP transactional database, an intermediate staging table architecture is often employed. The MES collects granular telemetry dataΓÇösuch as individual machine spindle speeds, chemical bath temperatures, and minor mechanical stoppagesΓÇöand aggregates it within its own high-speed databases. Only critical, financially relevant business eventsΓÇösuch as order completion, bulk material consumption, and finalized quality defect logsΓÇöare translated into SAP-compliant payloads and transmitted upward.
+Furthermore, this deeply integrated data environment enables the creation of advanced functional layers, such as Digital Twins and Scenario Simulation. Utilizing platforms like SAP Digital Manufacturing in conjunction with the MES, enterprise planners can model demand fluctuations, test changes to production schedules, simulate material flows, and execute layout design alterations entirely risk-free within a virtualized environment before executing them in the physical plant.16
+5. Shop Floor Data Collection and Equipment Automation Programs (EAP)
+While the MES provides the overarching business logic and routing control, its efficacy relies entirely on the continuous acquisition of accurate, real-time data from physical machines. In a modern PCB factory, which encompasses highly complex Surface Mount Technology (SMT) lines, automated optical inspection (AOI) machines, wet processing electroplating baths, and high-pressure multi-layer lamination presses, the legacy reliance on manual data entry is obsolete and highly detrimental to quality control.24 The IT and OT departments must deploy an Equipment Automation Program (EAP) to establish seamless machine-to-machine (M2M) and machine-to-system communication architectures.
+5.1 The Strategic Role of the Equipment Automation Program (EAP)
+The EAP serves as the direct software interface layer existing between the central MES and the highly diverse array of manufacturing tools.26 It translates high-level operational commands from the MESΓÇösuch as "download recipe variant A" or "initiate processing for lot sequence B"ΓÇöinto the highly specific, proprietary low-level protocols understood by individual machine controllers. Conversely, it parses the continuous stream of raw sensor data and equipment status flags from the machinery, formatting it into normalized, context-rich information payloads that are pushed to the MES and statistical process control (SPC) systems.26
+Historically, legacy EAP systems suffered from monolithic, tightly coupled architectures that entwined communication logic with business rules. This bloat limited scalability and frequently caused catastrophic system-wide crashes if a single communication node encountered an exception, rendering the entire equipment floor unreachable.26 Modern MES providers, including Glorysoft, circumvent this fragility by utilizing highly distributed, containerized, and microservices-based EAP architectures.26 This paradigm ensures that the communication drivers managing a newly installed CNC routing machine operate completely independently from the drivers monitoring an older chemical etching line, dramatically increasing overall system stability and allowing for limitless scalability as new equipment is procured.26
+5.2 Standardization via the SECS/GEM Protocol
+To achieve the deep automation required for highly sensitive processes like HDI PCB manufacturing, the industry relies heavily on protocols originally developed for semiconductor fabrication, primarily the SECS/GEM (Semiconductor Equipment Communication Standard / Generic Equipment Model) suite defined by SEMI.28
+SECS/GEM provides an exhaustive, highly standardized framework for industrial data collection. It encompasses deterministic equipment state models, data spooling capabilities for network outage recovery, alarm management, real-time event reporting, and remote recipe management.30 Through the implementation of SECS/GEM, the EAP gains the capability to:
+Start and stop equipment processing automatically based on real-time MES dispatch rules and WIP availability.
+Collect high-frequency analog measurement data, such as bath temperatures, pH levels, and precise pressure variables within lamination presses, enabling rigorous statistical process control.
+Enforce absolute process control by programmatically verifying that the correct chemical or mechanical recipe is loaded into the machine for a specific PCB lot before any physical processing is permitted to begin, thereby eliminating human error in recipe selection.29
+However, a significant challenge arises with legacy equipment or machinery controlled by standard industrial PLCs (Programmable Logic Controllers) that do not natively support the complex SECS/GEM standard.28 To bridge this gap, the IT department must deploy integration gateways. Edge computing devices, or specialized software gateways, are utilized to map standard industrial communication protocolsΓÇösuch as Modbus TCP, OPC UA, or DF1ΓÇöinto the required SECS/GEM object model.18 This IT/OT bridge ensures that even older, non-standardized equipment can participate in the digital factory ecosystem without requiring massive capital expenditures for hardware replacements.18
+5.3 IPC-2591 CFX: The Backbone of SMT Automation
+While SECS/GEM dominates the wet processes and heavy mechanical machinery of bare-board fabrication, the downstream assembly and Surface Mount Technology (SMT) sectors of the PCB plant rely on the IPC-2591 Connected Factory Exchange (CFX) standard.33 CFX operates on a secure, omni-directional AMQP v1 messaging protocol and is engineered specifically to handle the extreme velocity of electronics assembly data.35
+Unlike legacy SMEMA protocols, which only provide rudimentary binary signals (e.g., "board available" or "machine busy"), CFX transports highly structured, contextualized big data.33 It captures granular machine performance metrics, real-time material consumption down to the individual component reel, user interactions, and specific quality events.36 By implementing CFX, the MES can achieve true plug-and-play integration with SMT pick-and-place machines, solder paste printers, and multi-zone reflow ovens. This enables near-instant line control, predictive maintenance of placement nozzles, and highly dynamic, automated line changeovers as the factory shifts between different product variants.34
+Protocol Standard
+Primary Manufacturing Application
+Data Architecture & Capability
+Implementation Complexity
+SECS/GEM (SEMI)
+Wet processes, CNC drilling, Semiconductor-grade equipment, Plating baths.
+High-level MES protocol; complex state models, recipe management, alarm matrices.
+High; requires deep mapping of object models; often needs protocol gateways for standard PLCs.
+IPC-2591 (CFX)
+Surface Mount Technology (SMT), Component Placement, Reflow, AOI.
+AMQP v1 messaging; transports contextualized big data, material tracking, and performance metrics.
+Medium; increasingly native to modern SMT equipment; facilitates "plug-and-play" integration.
+OPC UA / Modbus
+Facilities management, legacy PLCs, basic material handling conveyors.
+Tag-based data polling; lacks inherent manufacturing context without heavy middleware logic.
+Low; ubiquitous in standard industrial hardware, but requires translation layers to interface with MES.
+6. Autonomous Material Handling Systems: AGV and RGV Integration
+In a next-generation manufacturing facility, the physical movement of materialsΓÇöheavy raw laminates, delicate copper foils, intermediate WIP panels, and finished boardsΓÇöis orchestrated entirely by Autonomous Mobile Robots (AMRs), Automated Guided Vehicles (AGVs), and Rail Guided Vehicles (RGVs). This internal logistics network replaces manual trolleys and forklifts, significantly reducing the risk of human error, minimizing particulate contamination, and drastically accelerating cycle times.39
+6.1 The Role of the Material Control System (MCS)
+The coordination of a sprawling AGV/RGV fleet is managed by a Material Control System (MCS), a specialized architectural layer that sits between the execution logic of the MES and the specific vehicle fleet controllers.40 The workflow is highly automated: when the MES registers that a lot of PCBs has completed the etching process and is ready for automated optical inspection (AOI), it issues a precise transport request to the MCS. The MCS, acting as the intelligent fleet orchestrator, calculates the optimal physical routing, anticipates and avoids traffic bottlenecks on the factory floor, and dispatches the nearest, appropriately equipped AGV to execute the transfer.42
+6.2 Data Integration Approaches for Fleet Management
+To prevent the creation of "data silos" and to ensure real-time responsiveness that prevents production deadlocks, the IT department must implement highly robust integration protocols between the MES, the MCS, and the underlying AGV fleet systems.42 The prevailing integration strategies include:
+Webservice Interfaces: This is a highly prevalent, cross-platform integration approach. The MES acts as the active client, constructing transport requests in a standardized XML format and transmitting them to the AGV dispatch system via exposed Webservice endpoints (SOAP/WSDL). The dispatch system parses the XML payload, generates the specific vehicle job plan based on current battery levels and location, and reports continuous status updates back to the MES via the same mechanism.44
+Intermediate Database Integration: In this robust, asynchronous approach, upstream systems (MES, ERP) write task information directly into a shared relational database (e.g., SQL Server, MySQL, Oracle). Dedicated, structured tables are established within the database, including an AGV job table, history table, job status table, and priority table. The AGV fleet manager continuously polls these tables, retrieves pending high-priority tasks, and updates the status fields upon physical completion. This allows the MES to track the material's exact physical location in real-time without requiring constant point-to-point network connections.44
+HTTP and API Interfaces: For modern, exceptionally low-latency applications, the integration relies on HTTP-based Application Programming Interfaces (APIs). The MES interacts directly with the fleet management system's predefined set of functions. Operating over the HTTP protocol, the dispatch software reads the published task information and immediately responds by sending corresponding transport commands directly to the individual AGVs via API endpoints.44
+By utilizing these sophisticated integration methods, the smart factory achieves a highly balanced workload across the robotic fleet. The MES can dynamically reassign tasks in response to changing production priorities or unexpected machine downtime, ensuring that no vehicle is underused and no production line is starved for materials, thereby lowering labor costs and maximizing throughput.43
+7. The Paperless Factory: Digital Travelers and Extreme Traceability
+A foundational objective of deploying an advanced MES in a high-complexity manufacturing environment is the complete eradication of paper-based documentation. Historically, PCB manufacturing relied heavily on physical "travelers"ΓÇösheaves of paper accompanying a batch of boards, upon which operators manually recorded completion times, operator identification numbers, and qualitative inspection results.
+This legacy approach is fraught with severe operational inefficiencies: paper travelers are easily lost or damaged by chemicals, manual data entry is highly prone to typographical errors, and executive management lacks real-time visibility into the plant's true operational status. Furthermore, investigating a quality failure requires engineers to manually sift through archived paperwork, severely delaying root-cause analysis and risking broad, exceptionally costly product recalls.45
+7.1 Transitioning to Digital Workflows
+The modern MES digitizes the entire routing and workflow control process, replacing the physical paperwork with infallible digital travelers.47 Through the MES interfaceΓÇödisplayed on hardened industrial tablets, machine HMI screens, or mobile devicesΓÇöoperators receive explicit, version-controlled work instructions, multimedia assembly graphics, and safety protocols that are dynamically generated based on the specific product variant currently arriving at their workstation.48
+The software architecture enforces strict operational sequencing. A batch of PCBs simply cannot proceed to the 'Functional Test' station unless the MES has electronically verified that it successfully passed the preceding 'Attach Sub-Assembly' and 'Automated In-Circuit Test' stages.50 If an anomaly or defect is detected, the MES automatically diverts the physical lot to an established repair loop, immediately updating the SAP inventory systems to reflect the temporary loss of available material.48
+7.2 RFID and Barcode Deployments for Unit-Level Traceability
+To achieve zero-defect manufacturing and full, auditable component traceability, the physical PCB must be inexorably linked to its digital twin within the MES database. This physical-digital bridge is accomplished through the deployment of advanced tracking technologies:
+Laser Marking and QR Codes: High-precision lasers etch miniature Data Matrix or QR codes directly onto the PCB substrate or rigid margins. At every subsequent workstation, integrated smart cameras and fixed barcode readers automatically scan the board, instantly querying the MES for routing instructions and logging the board's progression through the facility to the exact millisecond.37
+Industrial RFID Tags: While barcodes require specific line-of-sight and frequent camera recalibrations, Radio-Frequency Identification (RFID) offers a seamless, highly resilient alternative. High-durability PCB RFID tags, constructed from FR4 or CEM materials and featuring built-in isolation layers to resist extreme metal interference, can be affixed to the boards or embedded within the transport packaging.51 Crucially, these tags are engineered to withstand the extreme, hostile environments of PCB manufacturing, including corrosive wet chemical etching baths and the immense thermal stress of SMT reflow ovens.51
+Automated Batch Scanning: RFID allows for instantaneous, non-line-of-sight batch reading. An entire magazine or carrier containing hundreds of PCBs can pass through an RFID gate, simultaneously registering all boards into the MES in a fraction of a second. This capability drastically improves inventory accuracy, eliminates the time-consuming process of individually scanning each board, and locates misplaced manufacturing travelers instantly.45
+This level of granular, unit-level traceability is absolutely essential for manufacturers supplying critical sectors like automotive electronics and medical devices. In these industries, strict adherence to IPC-A-610 workmanship standards and RoHS compliance must be auditable and provable at a moment's notice to satisfy stringent regulatory bodies.46
+8. Applied Research and China Factory Deployment Paradigms
+The theoretical architectures underpinning MES deployments are validated by examining the applied research and real-world deployment paradigms of massive manufacturing facilities, particularly those in China, which has established itself as the epicenter of advanced PCB and semiconductor fabrication.6 Analyzing these deployments provides critical insights into the scalability and operational resilience of systems provided by vendors like Glorysoft.
+Glorysoft's trajectory exemplifies the evolution of manufacturing software, having launched its first 8-inch semiconductor MES in 2010 and successfully delivering domestically integrated computer-aided manufacturing systems for 12-inch front-end processes.6 By leveraging this incredibly stringent semiconductor architecture, the software is deployed across the broader pan-semiconductor and PCB sectors, utilizing low-code development platforms built on core digital products like EAP, ERP, and Advanced Planning and Scheduling (APS) to achieve monolithic traceability.14
+A prominent case study illustrating this paradigm is Shennan Circuits, a major player in the global PCB landscape heavily invested in smart factory technologies.24 Operating highly concentrated clusters of integrated circuit substrate manufacturing, Shennan Circuits utilizes advanced intelligent manufacturing frameworks to process materials with line widths as minuscule as 15╬╝m.24 Within these "dark factories," where human intervention is minimized, the integration of advanced MES and EAP architectures achieves near 100% equipment connectivity. This connectivity enables AI-driven automated optical inspection that achieves greater than 99% defect recognition, subsequently pushing lamination yield rates from 92% to an astounding 99.1%.24
+Similarly, in the semiconductor display sector, global leaders like BOE have deployed large-scale smart factory infrastructure utilizing native hypervisors like SmartX ECP to support all core production systems, including MES and EAP.20 This deployment paradigm, which completely replaces legacy virtualization tools, ensures the stable operation of mission-critical systems and enables rapid implementation, drastically reducing factory cluster setup times to under two days.20 These real-world applications demonstrate that the integration of robust server architectures, standardized equipment protocols, and digital traceability matrices is not merely a theoretical exercise, but a proven methodology for achieving unprecedented operational efficiency.
+9. Second-Order Implications and Future Readiness
+The deployment of a highly integrated, data-dense MES architecture creates profound second-order implications that extend far beyond simple digitization of paper records. When an enterprise like Ascent Circuits successfully integrates its SAP ERP, Glorysoft MES, SECS/GEM equipment layer, and AGV fleets, it establishes a closed-loop cyber-physical system capable of continuous, autonomous self-optimization.16
+Because the MES continuously monitors real-time telemetry from the shop floor via the EAP, the enterprise evolves from reactive maintenance protocols to true predictive maintenance (PdM). By applying machine learning algorithms to historical SECS/GEM dataΓÇösuch as detecting subtle motor current spikes or microscopic pressure deviations in lamination pressesΓÇöthe system can identify the precursors to mechanical failure long before they manifest visually.16 The MES can then autonomously schedule a maintenance window and dispatch a technician before an unplanned breakdown occurs, thereby driving Overall Equipment Effectiveness (OEE) to unprecedented levels and protecting continuous throughput.49
+Furthermore, in advanced multi-layer PCB manufacturing, the massive datasets aggregated by the MES form the training grounds for Artificial Intelligence (AI) and Advanced Process Control (APC) models.26 By analyzing the deep correlation between environmental variables (e.g., ambient humidity, trace chemical bath concentrations) and final product yield rates, the system can dynamically adjust the processing parameters of upstream equipment in real-time to compensate for deviations. This concept, known as feed-forward and feed-backward run-to-run control, ensures that quality is mathematically guaranteed rather than merely inspected after the fact.26
+Finally, the profound integration between the factory floor execution layer and the SAP ERP system creates a highly resilient, agile supply chain.16 With absolute, real-time visibility into WIP status, localized defect rates, and exact material consumption metrics, enterprise planners can model demand fluctuations and optimize inventory replenishment with surgical precision. If a specific raw material batch is identified as defective, the MES can instantly trace every single PCB that utilized that material, automatically quarantine the affected units across the entire facility via the MCS, and notify the ERP to adjust delivery schedules and procure replacement stock. This capability isolates quality failures instantly, preventing defective products from reaching the customer and safeguarding the enterprise's strategic reputation in the highly competitive electronics manufacturing landscape.46
+Works cited
+Ascent Circuits - India's largest manufacturer of high-quality & reliable printed circuit boards, accessed June 4, 2026, https://ascentcircuits.com/
+Ascent Circuits Invests Rs. 1100 Crore to Setup a PCB Manufacturing Facility in Tamil Nadu, accessed June 4, 2026, https://www.pcbdirectory.com/news/ascent-circuits-invests-rs-1100-crore-to-setup-a-pcb-manufacturing-facility-in-tamil-nadu
+Ascent Circuits Private Limited: [ICRA]AA-(Stable)/ [ICRA]A1+; assigned, accessed June 4, 2026, https://www.icra.in/Rating/GetRationalReportFilePdf?id=140957
+Amber enterprises to invest Γé╣4200 crore in PCB manufacturing facilities, accessed June 4, 2026, https://manufacturing.economictimes.indiatimes.com/news/hi-tech/amber-enterprises-to-invest-4200-crore-in-pcb-manufacturing-facilities/123205218
+Ascent Circuits to set up PCB manufacturing facility in Tamil Nadu, ETManufacturing, accessed June 4, 2026, https://manufacturing.economictimes.indiatimes.com/news/hi-tech/ascent-circuits-to-set-up-pcb-manufacturing-facility-in-tamil-nadu/123862409
+Glorysoft (Shanghai) Co., Ltd. Σ╕èµ╡╖σôÑτæ₧σê⌐Φ╗ƒΣ╗╢ΦéíΣ╗╜µ£ëΘÖÉσà¼σÅ╕ - HKEXnews, accessed June 4, 2026, https://www1.hkexnews.hk/app/sehk/2026/108207/documents/sehk26021500042.pdf
+EE HUEY YAP - General Manager - Ronna Systems Pte. Ltd. (Subsidiary of Glorysoft), accessed June 4, 2026, https://my.bold.pro/my/yap-huey
+Corelli Software has submitted its IPO prospectus and plans to go public in Hong Kong, with Guotai Junan and Minsheng Capital acting as joint sponsors - σ»îΘÇöΦ╡äΦ«», accessed June 4, 2026, https://news.futunn.com/en/post/69630780/corelli-software-has-submitted-its-ipo-prospectus-and-plans-to
+Glorysoft (Shanghai) Co., Ltd. Σ╕èµ╡╖σôÑτæ₧σê⌐Φ╗ƒΣ╗╢ΦéíΣ╗╜µ£ëΘÖÉσà¼σÅ╕ - HKEXnews, accessed June 4, 2026, https://www1.hkexnews.hk/app/sehk/2026/108262/documents/sehk26030203531.pdf
+Glorysoft (Shanghai) Co., Ltd. Σ╕èµ╡╖σôÑτæ₧σê⌐Φ╗ƒΣ╗╢ΦéíΣ╗╜µ£ëΘÖÉσà¼σÅ╕ - HKEXnews, accessed June 4, 2026, https://www1.hkexnews.hk/app/sehk/2026/108262/documents/sehk26030203530_c.pdf
+Stages of the Multisite MES Project - Critical Manufacturing, accessed June 4, 2026, https://www.criticalmanufacturing.com/blog/stages-of-the-multisite-mes-deployment-project/
+Advanced MES Critical Capabilities for Electronics Manufacturing - Part 1, accessed June 4, 2026, https://www.criticalmanufacturing.com/blog/advanced-mes-critical-capabilities-for-electronics-manufacturing-part-1/
+Σ╕èµ╡╖σôÑτæ₧σê⌐Φ╜»Σ╗╢ΦéíΣ╗╜µ£ëΘÖÉσà¼σÅ╕ - Φ╜»µ£ìΣ╣ïσ«╢, accessed June 4, 2026, https://www.ruanfujia.com/vendor/86935/
+The low code development platform can be used for solar cell traceability - Atlantis Press, accessed June 4, 2026, https://www.atlantis-press.com/article/125992355.pdf
+What is an manufacturing execution system (MES)? - SAP, accessed June 4, 2026, https://www.sap.com/resources/what-is-mes
+Smart Manufacturing with SAP MES | LeverX, accessed June 4, 2026, https://leverx.com/newsroom/smart-manufacturing-with-sap-mes
+PCB007 Magazine, January 2023, accessed June 4, 2026, https://www.magazines007.com/pdf/PCB007-Jan2023.pdf
+Digitalizing production information from semiconductor and PCB equipment - Beijer Electronics, accessed June 4, 2026, https://www.beijerelectronics.com/-/media/14047B3D873F483094E9C4FFB1A33888.ashx
+Preventive Maintenance system - SUMEC Touch World, accessed June 4, 2026, https://mach-sales.com/product/PRD2023091500005
+SmartX ECP in Semiconductor: Accelerating R&D, Core Production, and VMware Replacement for the Entire Industry Chain, accessed June 4, 2026, https://www.smartx.com/blog/2026/02/smartx-in-semiconductor-en/
+Modernizing RFC/BAPI-based Integrations for a Clean Core with SAP Integration Suite, accessed June 4, 2026, https://community.sap.com/t5/technology-blog-posts-by-sap/modernizing-rfc-bapi-based-integrations-for-a-clean-core-with-sap/ba-p/14240582
+Integrate it! - SAP and MES integration. Step-by-s... - SAP Community, accessed June 4, 2026, https://community.sap.com/t5/technology-blog-posts-by-members/integrate-it-sap-and-mes-integration-step-by-step-guide/ba-p/13442195
+SAP interfaces overview: IDoc, RFC, BAPI, REST, SOAP - OPC Router, accessed June 4, 2026, https://www.opc-router.com/sap-interfaces/
+Neural Network Revolution: How China's PCB Industry Reshapes Global Electronics Power Structure - UGPCB, accessed June 4, 2026, https://www.ugpcb.com/news/trade-news/chinas-pcb-industry-reshapes-the-worlds-electronic-landscape/
+MES for Electronic Manufacturers | znt-Richter, accessed June 4, 2026, https://www.znt-richter.com/en/mes/electronic-manufacturers
+A New Framework of the EAP System in Semiconductor Manufacturing Internet of Things, accessed June 4, 2026, https://www.mdpi.com/2079-9292/12/18/3910
+Leadership - Critical Manufacturing, accessed June 4, 2026, https://www.criticalmanufacturing.com/company/leadership/
+SECS/GEM Protocol Integration with PLC/HMI Systems Guide - Industrial Monitor Direct, accessed June 4, 2026, https://industrialmonitordirect.com/blogs/knowledgebase/implementing-secsgem-protocol-with-standard-plcs-and-hmis
+Introduction to SECS/GEM Protocol for Semiconductor - Einnosys, accessed June 4, 2026, https://www.einnosys.com/introduction-secs-gem/
+Delta Industrial Automation - Mouser Electronics, accessed June 4, 2026, https://www.mouser.com/pdfDocs/deltaiacatalog.pdf
+SECS/GEM Data Collection: Maximizing Operational Insights for Manufacturing | ManufacturingTomorrow, accessed June 4, 2026, https://www.manufacturingtomorrow.com/news/2025/05/12/secsgem-data-collection-maximizing-operational-insights-for-manufacturing/24930
+SECS/GEM Protocol Usage with Standard PLC or HMI - Control.com, accessed June 4, 2026, https://control.com/forums/threads/secs-gem-protocol-usage-with-standard-plc-or-hmi.3129/
+Industry 4.0: Data-Driven SMT in the Service of Variability - Europlacer, accessed June 4, 2026, https://europlacer.com/industry-4-0-data-driven-smt-in-the-service-of-variability/
+About CFX: The Global Standard for Smart Manufacturing Enablement | electronics.org, accessed June 4, 2026, https://www.electronics.org/about-cfx-global-standard-smart-manufacturing-enablement
+Leveraging CFX-QPL for Smart Factory Integration - Koh Young America, accessed June 4, 2026, https://kohyoungamerica.com/leveraging-cfx-qpl-to-integrate-equipment-and-create-a-smart-factory/
+Connected Factory Exchange (CFX) - Global Electronics Association, accessed June 4, 2026, https://www.electronics.org/TOC/IPC-2591-Version%201.5_TOC.pdf
+Automation: Traceability in the Electronics Manufacturing and Semiconductors Industries - element14 Community, accessed June 4, 2026, https://community.element14.com/learn/learning-center/essentials/w/documents/4993/automation-traceability-in-the-electronics-manufacturing-and-semiconductors-industries
+Intelligent Factory: The next level of digital transformation - ASMPT SMT Solutions, accessed June 4, 2026, https://smt.asmpt.com/en/news-center/ifm-magazine-2023/intelligent-factory-the-next-level-of-digital-transformation/
+Autonomous Guided Vehicles for Smart Industries ΓÇô The State-of-the-Art and Research Challenges - PMC, accessed June 4, 2026, https://pmc.ncbi.nlm.nih.gov/articles/PMC7302849/
+Equipment Automation - EXC-MES Official Website, accessed June 4, 2026, https://nttdata-taiwan-mes.com/en/how-to-achieve-automation-of-equipment/
+CIM System for Flat Panel Display Market 2026 forecast to 2032, accessed June 4, 2026, https://www.24marketreports.com/semiconductor-and-electronics/global-cim-system-for-flat-panel-display-market
+Integrating AGV & MES Systems: How to Break "Data Silos" in Pharma Lines? - PUSR, accessed June 4, 2026, https://www.pusr.com/blog/Integrating-AGV-MES-Systems-How-to-Break-Data-Silos-in-Pharma-Lines
+MES Systems in AGV/AMR/AGF Fleet Management - RGRobotix, accessed June 4, 2026, https://www.rgrobotix.com/post/mes-systems-in-agv-amr-agf-fleet-management
+AGV Integration Methods with MES/ERP/WMS - ALLPCB, accessed June 4, 2026, https://www.allpcb.com/allelectrohub/agv-integration-methods-with-meserpwms
+Manufacturing Traveler Tracking: Improve WIP Visibility - AssetPulse, accessed June 4, 2026, https://www.assetpulse.com/blog/track-manufacturing-travelers
+Choosing ERP for PCB Manufacturing: A Guide for Electronics Manufacturers, accessed June 4, 2026, https://www.astracanyon.com/blog/erp-for-pcb-manufacturing-a-guide-for-electronics-manufacturers
+Paperless Traveller - Hexagon, accessed June 4, 2026, https://hexagon.com/products/paperless-traveller
+PCB Product and Job Tracking Manufacturing Execution System MES Software | Unisoft, accessed June 4, 2026, https://www.unisoft-cim.com/cells.php
+Integrating AGV Systems | Corso Systems, accessed June 4, 2026, https://corsosystems.com/posts/integrating-agv-systems
+PCB Product and Job Tracking Manufacturing Execution System MES Software | Unisoft, accessed June 4, 2026, https://www.unisoft-cim.com/cells-apparel.php
+PCB management with RFID - Solutions - Murata Manufacturing, accessed June 4, 2026, https://solution.murata.com/en-global/service/rfid-solution/solution/case-study/pcb/
+What is PCB traceability and why is it needed? - Proto-Electronics, accessed June 4, 2026, https://www.proto-electronics.com/blog/what-is-pcb-traceability-and-why-is-it-needed
+RFID PCB tags widely used analysis: the core carrier of intelligent identification - rfidhy, accessed June 4, 2026, https://www.rfidhy.com/rfid-pcb-tags-widely-used-analysis-the-core-carrier-of-intelligent-identification/
+85 Best machine operator Jobs in San Jose, California (May 2026) | JOB TODAY, accessed June 4, 2026, https://jobtoday.com/us/jobs-machine-operator/ca_san-jose
+scc - Innovation Platform, accessed June 4, 2026, https://www.scc.com.cn/scc/en/cpjs/cxpt/index.html
+Delta Smart Manufacturing, accessed June 4, 2026, https://landing.deltaww.com/IA/downloadcenter/catalogue/7.Software/Smart%20Manufacturing/DELTA_IA-FAS_Smart%20Manufacturing_C_EN_20240531.pdf
+Sajet Manufacturing Execution Systems (MES) Model 98019 - Chroma ATE Inc., accessed June 4, 2026, https://www.chromaate.com/en/product/ims_mes_98019_31
+Manufacturing Software | MES & IIoT Solutions - SAP, accessed June 4, 2026, https://www.sap.com/products/scm/manufacturing.html
+

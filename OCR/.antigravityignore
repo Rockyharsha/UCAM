@@ -1,0 +1,14 @@
+# Ignore the OCR target files (The AI cannot 'read' these as text)
+*.pdf
+*.jpg
+*.png
+*.tiff
+
+# Ignore compiled Java/Python junk
+__pycache__/
+*.class
+*.jar
+.venv/
+
+# Ignore Tesseract binaries/data
+tessdata/

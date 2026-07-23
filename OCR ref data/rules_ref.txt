@@ -1,0 +1,121 @@
+id	String_match	var_value	score	String_match_2
+U_Controlimpreq	Impedance	Yes	65	-
+U_Controlimpreq	 IMPEDANCE REQUIRED	Yes	77	-
+U_Controlimpreq	Impedance Requirements NA	No	101	-
+U_FinFinSid	Immersion Sn	Component Side	1	-
+U_FinFiTypCS	HAL LEAD FREE	LFHAL	2	-
+U_FinFiTypCS	osp	OSP	13	-
+U_FinFiTypCS	OSP	OSP	16	-
+U_FinFiTypCS	LEAD FREE HOT AIR LEVELING	LFHAL	19	-
+U_FinFiTypCS	HASL NON ROHS	HAL	55	-
+U_FinFiTypCS	HASL (NON ROHS)	HAL	60	-
+U_FinFiTypCS	HASL	HAL	62	-
+U_FinFiTypCS	TO HAL—RoHS	LFHAL	80	-
+U_FinFiTypCS	 BX] Immersion Tin	IMM TIN	88	-
+U_FinFiTypCS	Immersion Sn X	IMM TIN	109	-
+U_FinFiTypCS	[X] HAL lead free	LFHAL	114	-
+U_FinFiTypCS	X] HAL lead free	LFHAL	127	-
+U_FinFiTypCS	x] HAL lead free	LFHAL	129	-
+U_FinFiTypCS	 IMMERSION TIN	IMM TIN	143	-
+U_FinFiTypCS	Surface finish	IMM TIN	174	Immersion TIN
+U_FinFiTypCS	 electroless N/Au	ENIG	181	
+U_FinFiTypCS	 SURFACE FINISH	ENIG	184	ENIG
+U_FinFiTypCS	PCB Surface Finish ENIG	ENIG	192	
+U_FinFiTypSS	HAL LEAD FREE	LFHAL	3	-
+U_FinFiTypSS	osp	OSP	11	-
+U_FinFiTypSS	LEAD FREE HOT AIR LEVELING	LFHAL	20	-
+U_FinFiTypSS	HASL NON ROHS	HAL	56	-
+U_FinFiTypSS	HASL (NON ROHS)	HAL	61	-
+U_FinFiTypSS	HASL	HAL	63	-
+U_FinFiTypSS	TO HAL—RoHS	LFHAL	81	-
+U_FinFiTypSS	 BX] Immersion Tin	IMM TIN	89	-
+U_FinFiTypSS	Immersion Sn X	IMM TIN	110	-
+U_FinFiTypSS	[X] HAL lead free	LFHAL	115	-
+U_FinFiTypSS	X] HAL lead free	LFHAL	128	-
+U_FinFiTypSS	x] HAL lead free	LFHAL	130	-
+U_FinFiTypSS	 IMMERSION TIN	IMM TIN	144	-
+U_FinFiTypSS	Surface finish	IMM TIN	175	Immersion TIN
+U_FinFiTypSS	 electroless N/Au	ENIG	182	
+U_FinFiTypSS	 SURFACE FINISH	ENIG	185	ENIG
+U_FinFiTypSS	PCB Surface Finish ENIG	ENIG	193	
+U_Laminatethick	GE ,1.6	1.6	83	-
+U_Laminatethick	 DX] 1.6mm	1.6	85	-
+U_Laminatethick	PCB Thickness (mm 1.57 	1.57	96	-
+U_Laminatethick	 High TG 1.6mm	1.6	102	-
+U_Laminatethick	Target final PCB thickness to be within	1.6	120	1.6
+U_Laminatethick	Target final	1.6	121	1.6
+U_Laminatethick	PCB final thickness	1.6	125	x]1,6mm
+U_Laminatethick	PCB final thickness	1.0	126	x]1,0mm
+U_Laminatethick	PCB SII	1.6	146	T1.6
+U_Laminatethick	Final PCB thickness: 1.6mm	1.6	166	
+U_Laminatethick	GE,1.6	1.6	173	
+U_Laminatethick	double sided 1,60mm	1.6	180	
+U_Laminatethick	PCB THICKNESS	1.6	186	1,600
+U_Laminatethick	MATERIAL :1.6mm	1.6	194	-
+U_LegendPrinting	LEGEND-WHITE	WHITE	46	-
+U_LegendPrinting	LP (WHITE)	WHITE	58	-
+U_LegendPrinting	LEGIBLE IN BLACK INK	BLACK	71	-
+U_LegendPrinting	Silkscreen: | Black Xx] white	WHITE	92	-
+U_LegendPrinting	Silkscreen	WHITE	140	X] white
+U_LegendPrinting	Silkscreen	WHITE	141	x] white
+U_LegendPrinting	ZZ Silkscreen	WHITE	156	(White)
+U_LegendPrinting	Silk Screen & Color Iw : White	WHITE	190	
+U_LegendPrintingSS	LEGEND-WHITE	WHITE	45	-
+U_LegendPrintingSS	LP (WHITE)	WHITE	57	-
+U_LegendPrintingSS	LEGIBLE IN BLACK INK	BLACK	72	-
+U_LegendPrintingSS	Silkscreen: | Black Xx] white	WHITE	93	-
+U_LegendPrintingSS	ZZ Silkscreen	WHITE	157	(White)
+U_LegendPrintingSS	Silk Screen & Color Iw : White	WHITE	191	
+U_NoOfLay	4 LAYER	4	25	-
+U_NoOfLay	4 Layers	4	78	-
+U_NoOfLay	X] 6-Layer	6	79	-
+U_NoOfLay	X] 6-Layer	6	84	-
+U_NoOfLay	6 Number of Layers	6	97	-
+U_NoOfLay	 Xx] 2Layer	2	112	-
+U_NoOfLay	| iLayer Xx] 2Layer	2	118	-
+U_NoOfLay	x] 2Layer	2	122	-
+U_NoOfLay	x] 4Layer	4	123	-
+U_NoOfLay	x] 6Layer	6	124	-
+U_NoOfLay	PCB layer count: 6	6	165	
+U_NoOfLay	2 double sided	2	183	
+U_Pcbfinthicktol	PCB final thickness +10%	10	105	-
+U_Pcbfinthicktol	PCB Thickness (mm 1.57 Tol: + 10%	10	108	-
+U_Pcbfinthicktol	LP-Endstarke/PCB final thickness +10%	10	117	-
+U_Pcbfinthicktol	BOARD THICKNESS TO BE +/- 10%	10	145	-
+U_Printing	LEGEND ON BOTH SIDE	Both	7	-
+U_Printing	Silkscreen	Both	142	x] Top x] Bottom
+U_SMColCS	SM (GREEN)	GREEN	32	-
+U_SMColCS	MASKING COLOR : GREEN	GREEN	38	-
+U_SMColCS	 SOLDER MASK (GREEN)	GREEN	75	-
+U_SMColCS	Soldermask Colour: XX] Green	GREEN	86	-
+U_SMColCS	Soldermask Colour: XX] Green	GREEN	90	-
+U_SMColCS	Solder Mask WHITE	WHITE	98	-
+U_SMColCS	Soldermask	WHITE	131	X] white
+U_SMColCS	Soldermask	WHITE	133	x] white
+U_SMColCS	Soldermask	BLACK	152	(Glossy Black)
+U_SMColCS	Soldermask color	GREEN	178	green
+U_SMColCS	GREEN SOLDER MASK	GREEN	196	-
+U_SMCSS	MASKING COLOR : GREEN	GREEN	39	-
+U_SMCSS	 SOLDER MASK (GREEN)	GREEN	76	-
+U_SMCSS	Soldermask Colour: XX] Green	GREEN	87	-
+U_SMCSS	Soldermask Colour: XX] Green	GREEN	91	-
+U_SMCSS	Solder Mask WHITE	WHITE	99	-
+U_SMCSS	Soldermask	WHITE	132	X] white
+U_SMCSS	Soldermask	WHITE	134	x] white
+U_SMCSS	SM (GREEN)	GREEN	171	
+U_SMCSS	SM 	GREEN	172	 (GREEN)
+U_SMCSS	Soldermask color	GREEN	179	green
+U_SMCSS	GREEN SOLDER MASK	GREEN	197	-
+U_SolderFinish	Soldermask	Both	135	X] Top x] Bottom
+U_SolderFinish	Soldermask	Both	136	x] Top x] Bottom
+U_SolderFinish	Soldermask	Both	137	X] Top X] Bottom
+U_SolderFinish	Soldermask	NA	138	X]ohne/without
+U_SolderFinish	Soldermask	NA	139	x]ohne/without
+U_SolderFinish	Soldermask (Glossy Black)	Both	147	
+U_ULLogoE	IX] UL 94V-0	Yes	106	-
+U_ULLogoE	UL 94V-0	Yes	195	-
+U_ViaFillTy	Via plugging material: Dx] non- conductive	SM Plugging	104	-
+U_ViaFillTy	 PLUGGED WITH DIELECTRIC INK	Epoxy/Resin Filling	107	-
+U_ViaFillTy	Via Hole Plugging iz	SM Plugging	189	
+U_Viainpadtecreq	via in pads	Yes	10	-
+				

@@ -1,0 +1,262 @@
+[
+  {
+    "extractionType": "numeric",
+    "fieldName": "PCB Finished Thickness (mm)",
+    "mappedValue": "NUMERIC_EXTRACTION",
+    "keyword1": "PCB Finished Thickness",
+    "keyword2": "-",
+    "description": "Extract numerical value with micro symbol",
+    "active": true,
+    "id": "R001"
+  },
+  {
+    "extractionType": "keyword",
+    "fieldName": "PTH or NPTH",
+    "mappedValue": "PTH",
+    "keyword1": "PTH",
+    "keyword2": "-",
+    "description": "Plated Through Hole",
+    "active": true,
+    "id": "R002"
+  },
+  {
+    "extractionType": "keyword",
+    "fieldName": "PTH or NPTH",
+    "mappedValue": "NPTH",
+    "keyword1": "NPTH",
+    "keyword2": "-",
+    "description": "Non-Plated Through Hole",
+    "active": true,
+    "id": "R003"
+  },
+  {
+    "extractionType": "keyword",
+    "fieldName": "Final Finish Side",
+    "mappedValue": "Solder Side",
+    "keyword1": "Solder Side",
+    "keyword2": "-",
+    "description": "Finish on solder side",
+    "active": true,
+    "id": "R004"
+  },
+  {
+    "extractionType": "keyword",
+    "fieldName": "Final Finish Side",
+    "mappedValue": "Component Side",
+    "keyword1": "Component Side",
+    "keyword2": "-",
+    "description": "Finish on component side",
+    "active": true,
+    "id": "R005"
+  },
+  {
+    "extractionType": "keyword",
+    "fieldName": "Final Finish Side",
+    "mappedValue": "Both",
+    "keyword1": "Both",
+    "keyword2": "-",
+    "description": "Finish on both sides",
+    "active": true,
+    "id": "R006"
+  },
+  {
+    "extractionType": "keyword",
+    "fieldName": "SM Curing Type",
+    "mappedValue": "PISM",
+    "keyword1": "PISM",
+    "keyword2": "-",
+    "description": "Photoimageable Solder Mask",
+    "active": true,
+    "id": "R007"
+  },
+  {
+    "extractionType": "keyword",
+    "fieldName": "SM Curing Type",
+    "mappedValue": "THERMAL SM",
+    "keyword1": "THERMAL SM",
+    "keyword2": "-",
+    "description": "Thermal solder mask",
+    "active": true,
+    "id": "R008"
+  },
+  {
+    "extractionType": "keyword",
+    "fieldName": "SM Curing Type",
+    "mappedValue": "UVSM",
+    "keyword1": "UVSM",
+    "keyword2": "-",
+    "description": "UV solder mask",
+    "active": true,
+    "id": "R009"
+  },
+  {
+    "extractionType": "keyword",
+    "fieldName": "Solder Mask Color",
+    "mappedValue": "GREEN",
+    "keyword1": "SM (GREEN)",
+    "keyword2": "-",
+    "description": "Pattern 1: SM (GREEN)",
+    "active": true,
+    "id": "R010"
+  },
+  {
+    "extractionType": "keyword",
+    "fieldName": "Solder Mask Color",
+    "mappedValue": "GREEN",
+    "keyword1": "MASKING COLOR",
+    "keyword2": "GREEN",
+    "description": "Pattern 1: MASKING COLOR : GREEN",
+    "active": true,
+    "id": "R011"
+  },
+  {
+    "extractionType": "keyword",
+    "fieldName": "Solder Mask Color",
+    "mappedValue": "GREEN",
+    "keyword1": "SOLDER MASK (GREEN)",
+    "keyword2": "-",
+    "description": "Pattern 1: SOLDER MASK (GREEN)",
+    "active": true,
+    "id": "R012"
+  },
+  {
+    "extractionType": "keyword",
+    "fieldName": "Solder Mask Color",
+    "mappedValue": "GREEN",
+    "keyword1": "Soldermask Colour: XX",
+    "keyword2": "Green",
+    "description": "Pattern 1: Soldermask Colour: XX] Green",
+    "active": true,
+    "id": "R013"
+  },
+  {
+    "extractionType": "keyword",
+    "fieldName": "Solder Mask Color",
+    "mappedValue": "GREEN",
+    "keyword1": "GREEN SOLDER MASK",
+    "keyword2": "-",
+    "description": "Pattern 1: GREEN SOLDER MASK",
+    "active": true,
+    "id": "R014"
+  },
+  {
+    "extractionType": "keyword",
+    "fieldName": "Solder Mask Color",
+    "mappedValue": "WHITE",
+    "keyword1": "Solder Mask WHITE",
+    "keyword2": "-",
+    "description": "Pattern 1: Solder Mask WHITE",
+    "active": true,
+    "id": "R015"
+  },
+  {
+    "extractionType": "keyword",
+    "fieldName": "Solder Mask Color",
+    "mappedValue": "WHITE",
+    "keyword1": "X] white",
+    "keyword2": "-",
+    "description": "Pattern 2: X] white",
+    "active": true,
+    "id": "R016"
+  },
+  {
+    "extractionType": "keyword",
+    "fieldName": "Solder Mask Color",
+    "mappedValue": "WHITE",
+    "keyword1": "x] white",
+    "keyword2": "-",
+    "description": "Pattern 2: x] white",
+    "active": true,
+    "id": "R017"
+  },
+  {
+    "extractionType": "keyword",
+    "fieldName": "Solder Mask Color",
+    "mappedValue": "BLACK",
+    "keyword1": "(Glossy Black)",
+    "keyword2": "-",
+    "description": "Pattern 2: (Glossy Black)",
+    "active": true,
+    "id": "R018"
+  },
+  {
+    "extractionType": "keyword",
+    "fieldName": "Solder Mask Color",
+    "mappedValue": "GREEN",
+    "keyword1": "green",
+    "keyword2": "-",
+    "description": "Pattern 2: green",
+    "active": true,
+    "id": "R019"
+  },
+  {
+    "extractionType": "keyword",
+    "fieldName": "Legend Color Component Side",
+    "mappedValue": "GREEN",
+    "keyword1": "LEGEND",
+    "keyword2": "GREEN",
+    "description": "Legend color green",
+    "active": true,
+    "id": "R020"
+  },
+  {
+    "extractionType": "keyword",
+    "fieldName": "Legend Color Component Side",
+    "mappedValue": "BLACK",
+    "keyword1": "LEGEND",
+    "keyword2": "BLACK",
+    "description": "Legend color black",
+    "active": true,
+    "id": "R021"
+  },
+  {
+    "extractionType": "keyword",
+    "fieldName": "Legend Color Component Side",
+    "mappedValue": "WHITE",
+    "keyword1": "LEGEND",
+    "keyword2": "WHITE",
+    "description": "Legend color white",
+    "active": true,
+    "id": "R022"
+  },
+  {
+    "extractionType": "keyword",
+    "fieldName": "Legend Color Component Side",
+    "mappedValue": "RED",
+    "keyword1": "LEGEND",
+    "keyword2": "RED",
+    "description": "Legend color red",
+    "active": true,
+    "id": "R023"
+  },
+  {
+    "extractionType": "keyword",
+    "fieldName": "Legend Color Component Side",
+    "mappedValue": "BLUE",
+    "keyword1": "LEGEND",
+    "keyword2": "BLUE",
+    "description": "Legend color blue",
+    "active": true,
+    "id": "R024"
+  },
+  {
+    "extractionType": "keyword",
+    "fieldName": "SM on Pads",
+    "mappedValue": "Yes",
+    "keyword1": "SM ON PADS",
+    "keyword2": "YES",
+    "description": "Solder mask on pads - requires both keywords",
+    "active": true,
+    "id": "R025"
+  },
+  {
+    "extractionType": "keyword",
+    "fieldName": "SM on Pads",
+    "mappedValue": "No",
+    "keyword1": "SM ON PADS",
+    "keyword2": "NO",
+    "description": "No solder mask on pads",
+    "active": true,
+    "id": "R026"
+  }
+]

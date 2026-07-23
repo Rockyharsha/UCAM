@@ -1,0 +1,235 @@
+{
+  "_comment": "SAP MM Material Master — Ascent Circuits PCB Plant P001. Mirrors OpenMES seeder data.",
+  "system": "SAP ECC 6.0",
+  "client": "100",
+  "plant": "P001",
+  "generated": "2024-07-18T00:00:00Z",
+  "materials": [
+    {
+      "matnr": "CCL-FR4-1.6-CU35",
+      "maktx": "CCL FR4 1.6mm 35µm Cu Double-Sided",
+      "mtart": "ROH",
+      "matkl": "PCB-RAW",
+      "meins": "SHT",
+      "brgew": 1.2,
+      "gewei": "KG",
+      "werks": "P001",
+      "lgort": "WH-RM-01",
+      "minbe": 100,
+      "eisbe": 50,
+      "stprs": 485.00,
+      "waers": "INR",
+      "peinh": 1,
+      "hazmat": false,
+      "specs": {
+        "thickness_mm": 1.6,
+        "cu_weight_gm2": 305,
+        "tg_c": 135,
+        "td_c": 315,
+        "uts_mpa": 340,
+        "dk_at_1mhz": 4.5,
+        "ipc_class": "IPC-4101 /26"
+      },
+      "vendors": [
+        { "lifnr": "VENDOR-CCL-001", "name": "KB Electronics (India) Ltd", "lead_time_days": 14 },
+        { "lifnr": "VENDOR-CCL-002", "name": "Isola Group APAC",          "lead_time_days": 21 }
+      ]
+    },
+    {
+      "matnr": "CCL-FR4-2.4-CU18",
+      "maktx": "CCL FR4 2.4mm 18µm Cu — 4-Layer Core",
+      "mtart": "ROH",
+      "matkl": "PCB-RAW",
+      "meins": "SHT",
+      "brgew": 2.1,
+      "gewei": "KG",
+      "werks": "P001",
+      "lgort": "WH-RM-01",
+      "stprs": 720.00,
+      "waers": "INR",
+      "specs": {
+        "thickness_mm": 2.4,
+        "cu_weight_gm2": 155,
+        "tg_c": 150,
+        "ipc_class": "IPC-4101 /41"
+      }
+    },
+    {
+      "matnr": "PREPREG-FR4-106",
+      "maktx": "FR4 Prepreg 106 (0.04mm) — Lamination",
+      "mtart": "ROH",
+      "matkl": "PCB-RAW",
+      "meins": "SHT",
+      "stprs": 95.00,
+      "waers": "INR"
+    },
+    {
+      "matnr": "CHEM-CU-SULFATE-5KG",
+      "maktx": "Copper Sulphate Solution 5Kg (Electroless PTH)",
+      "mtart": "ROH",
+      "matkl": "PCB-CHEM",
+      "meins": "KG",
+      "stprs": 1250.00,
+      "waers": "INR",
+      "werks": "P001",
+      "lgort": "WH-CHEM-01",
+      "hazmat": true,
+      "hazmat_class": "8 — Corrosive",
+      "minbe": 20,
+      "shelf_life_days": 180
+    },
+    {
+      "matnr": "CHEM-PERMANGANATE",
+      "maktx": "Potassium Permanganate Solution (Desmear Sweller)",
+      "mtart": "ROH",
+      "matkl": "PCB-CHEM",
+      "meins": "L",
+      "stprs": 320.00,
+      "waers": "INR",
+      "lgort": "WH-CHEM-01",
+      "hazmat": true,
+      "hazmat_class": "5.1 — Oxidizer",
+      "shelf_life_days": 365,
+      "process_params": {
+        "bath_temp_c": "65-70",
+        "concentration_gl": "60-65",
+        "dwell_time_min": "5-8"
+      }
+    },
+    {
+      "matnr": "CHEM-GOLD-CYANIDE",
+      "maktx": "Gold Cyanide Solution for ENIG Surface Finish",
+      "mtart": "ROH",
+      "matkl": "PCB-PRECIOUS",
+      "meins": "G",
+      "stprs": 6500.00,
+      "waers": "INR",
+      "lgort": "WH-CHEM-01",
+      "hazmat": true,
+      "hazmat_class": "6.1 — Toxic",
+      "process_params": {
+        "target_thickness_um": "0.04-0.12",
+        "bath_temp_c": "80-85",
+        "ph": "4.5-5.0"
+      }
+    },
+    {
+      "matnr": "CHEM-NICKEL-SULFAMATE",
+      "maktx": "Nickel Sulfamate Solution for ENIG Ni Layer",
+      "mtart": "ROH",
+      "matkl": "PCB-CHEM",
+      "meins": "L",
+      "stprs": 480.00,
+      "waers": "INR",
+      "hazmat": true,
+      "process_params": {
+        "target_thickness_um": "3-6",
+        "bath_temp_c": "85-90"
+      }
+    },
+    {
+      "matnr": "DRILL-BIT-0.3MM",
+      "maktx": "Carbide Drill Bit 0.3mm — PCB Grade (Union Tool)",
+      "mtart": "ROH",
+      "matkl": "PCB-CONSUMABLE",
+      "meins": "EA",
+      "stprs": 85.00,
+      "waers": "INR",
+      "minbe": 200,
+      "hazmat": false,
+      "tool_specs": {
+        "tool_life_hits": 3000,
+        "diameter_mm": 0.3,
+        "material": "Carbide",
+        "coating": "Uncoated",
+        "max_spindle_rpm": 300000
+      }
+    },
+    {
+      "matnr": "DRILL-BIT-0.8MM",
+      "maktx": "Carbide Drill Bit 0.8mm — PCB Grade",
+      "mtart": "ROH",
+      "matkl": "PCB-CONSUMABLE",
+      "meins": "EA",
+      "stprs": 65.00,
+      "waers": "INR",
+      "minbe": 100,
+      "tool_specs": {
+        "tool_life_hits": 5000,
+        "diameter_mm": 0.8
+      }
+    },
+    {
+      "matnr": "DRILL-BIT-1.5MM",
+      "maktx": "Carbide Drill Bit 1.5mm — PCB Grade",
+      "mtart": "ROH",
+      "matkl": "PCB-CONSUMABLE",
+      "meins": "EA",
+      "stprs": 55.00,
+      "waers": "INR",
+      "tool_specs": {
+        "tool_life_hits": 8000,
+        "diameter_mm": 1.5
+      }
+    },
+    {
+      "matnr": "FILM-DRY-RESIST-25UM",
+      "maktx": "Dry Film Photoresist 25µm (Inner Layer Imaging)",
+      "mtart": "ROH",
+      "matkl": "PCB-CONSUMABLE",
+      "meins": "M2",
+      "stprs": 45.00,
+      "waers": "INR",
+      "shelf_life_days": 90,
+      "storage": "Cool dark (<20°C)"
+    },
+    {
+      "matnr": "SOLDER-MASK-GREEN",
+      "maktx": "Photo-Imageable Solder Mask — Green PISM (Taiyo PSR-4000)",
+      "mtart": "ROH",
+      "matkl": "PCB-CONSUMABLE",
+      "meins": "KG",
+      "stprs": 2800.00,
+      "waers": "INR",
+      "shelf_life_days": 180,
+      "storage": "Refrigerated 5-15°C",
+      "process_params": {
+        "cure_temp_c": "150",
+        "cure_time_min": "60",
+        "exposure_mj": "300-500"
+      }
+    },
+    {
+      "matnr": "RECT-THYRISTOR-100A",
+      "maktx": "Rectifier Thyristor Module 100A SCR",
+      "mtart": "ERSA",
+      "matkl": "ELEC-SPARE",
+      "meins": "EA",
+      "stprs": 4500.00,
+      "waers": "INR",
+      "lgort": "MAINT-STORE",
+      "minbe": 2
+    },
+    {
+      "matnr": "RECT-FUSE-63A",
+      "maktx": "HRC Main Fuse 63A 690V (Rectifier)",
+      "mtart": "ERSA",
+      "matkl": "ELEC-SPARE",
+      "meins": "EA",
+      "stprs": 380.00,
+      "waers": "INR",
+      "lgort": "MAINT-STORE",
+      "minbe": 10
+    },
+    {
+      "matnr": "RECT-COOLANT-5L",
+      "maktx": "Rectifier Coolant / Dielectric Fluid 5L",
+      "mtart": "ERSA",
+      "matkl": "MAINT-CONSUMABLE",
+      "meins": "L",
+      "stprs": 1200.00,
+      "waers": "INR",
+      "lgort": "MAINT-STORE"
+    }
+  ]
+}

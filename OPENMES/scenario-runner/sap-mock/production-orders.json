@@ -1,0 +1,80 @@
+{
+  "_comment": "SAP PP Production Orders — Ascent Circuits Plant P001. Aligned with AscentCircuitsPcbSeeder work orders.",
+  "system": "SAP PP",
+  "plant": "P001",
+  "orders": [
+    {
+      "aufnr":   "PO-2024-001847",
+      "matnr":   "PCB-2L-FR4-100X80",
+      "maktx":   "PCB 2-Layer FR4 100x80mm — Customer Part ACPL-007",
+      "gamng":   500,
+      "gmein":   "EA",
+      "gstrs":   "2024-07-18T06:00:00+05:30",
+      "gltrs":   "2024-07-20T18:00:00+05:30",
+      "auart":   "PP01",
+      "auart_txt":"Standard Production Order",
+      "werks":   "P001",
+      "statu":   "REL",
+      "statu_txt":"Released",
+      "kostl":   "CC-PROD-001",
+      "customer_po": "CUST-PO-2024-0892",
+      "routing": [
+        { "vornr": "0010", "arbpl": "MAT-CUT",   "ltxa1": "Material Cutting",         "arbei": 2.0,  "mgvrg": 500, "steus": "PP03" },
+        { "vornr": "0020", "arbpl": "CNC-DRL",   "ltxa1": "CNC Drilling",              "arbei": 4.0,  "mgvrg": 500, "steus": "PP03" },
+        { "vornr": "0030", "arbpl": "DESMEAR",   "ltxa1": "Desmear",                   "arbei": 1.5,  "mgvrg": 500, "steus": "PP03" },
+        { "vornr": "0040", "arbpl": "PTH-BH",    "ltxa1": "PTH / Black Hole",          "arbei": 2.0,  "mgvrg": 500, "steus": "PP03" },
+        { "vornr": "0050", "arbpl": "IL-PHOTO",  "ltxa1": "Inner Layer Imaging (DES)", "arbei": 3.0,  "mgvrg": 500, "steus": "PP03" },
+        { "vornr": "0060", "arbpl": "IL-AOI",    "ltxa1": "Inner Layer AOI",           "arbei": 1.0,  "mgvrg": 500, "steus": "PP03" },
+        { "vornr": "0070", "arbpl": "OL-PHOTO",  "ltxa1": "Outer Layer Imaging",       "arbei": 3.0,  "mgvrg": 500, "steus": "PP03" },
+        { "vornr": "0080", "arbpl": "OL-AOI",    "ltxa1": "Outer Layer AOI",           "arbei": 1.0,  "mgvrg": 500, "steus": "PP03" },
+        { "vornr": "0090", "arbpl": "PISM",      "ltxa1": "Solder Mask (PISM)",        "arbei": 2.5,  "mgvrg": 500, "steus": "PP03" },
+        { "vornr": "0100", "arbpl": "LEGEND",    "ltxa1": "Legend / Silkscreen Print", "arbei": 1.0,  "mgvrg": 500, "steus": "PP03" },
+        { "vornr": "0110", "arbpl": "SF-FINISH", "ltxa1": "Surface Finish (ENIG)",     "arbei": 3.0,  "mgvrg": 500, "steus": "PP03" },
+        { "vornr": "0120", "arbpl": "CNC-ROUTE", "ltxa1": "CNC Routing / V-Score",     "arbei": 2.0,  "mgvrg": 500, "steus": "PP03" },
+        { "vornr": "0130", "arbpl": "BBT",       "ltxa1": "Bare Board Test (100%)",    "arbei": 1.5,  "mgvrg": 500, "steus": "PP03" },
+        { "vornr": "0140", "arbpl": "FQC-PACK",  "ltxa1": "Final QC & Packing",        "arbei": 2.0,  "mgvrg": 500, "steus": "PP03" }
+      ],
+      "bom": [
+        { "posnr": "0010", "matnr": "CCL-FR4-1.6-CU35",     "maktx": "CCL FR4 1.6mm 35µm",    "menge": 520,  "meins": "SHT", "lgort": "WH-RM-01" },
+        { "posnr": "0020", "matnr": "DRILL-BIT-0.3MM",       "maktx": "Drill Bit 0.3mm",        "menge": 100,  "meins": "EA",  "lgort": "WH-RM-01" },
+        { "posnr": "0030", "matnr": "CHEM-PERMANGANATE",     "maktx": "KMnO4 Desmear",          "menge": 5,    "meins": "L",   "lgort": "WH-CHEM-01" },
+        { "posnr": "0040", "matnr": "CHEM-CU-SULFATE-5KG",  "maktx": "CuSO4 Electroless",      "menge": 10,   "meins": "KG",  "lgort": "WH-CHEM-01" },
+        { "posnr": "0050", "matnr": "FILM-DRY-RESIST-25UM", "maktx": "Dry Film Resist 25µm",   "menge": 250,  "meins": "M2",  "lgort": "WH-RM-01" },
+        { "posnr": "0060", "matnr": "SOLDER-MASK-GREEN",    "maktx": "Solder Mask PISM Green",  "menge": 12,   "meins": "KG",  "lgort": "WH-RM-01" },
+        { "posnr": "0070", "matnr": "CHEM-NICKEL-SULFAMATE","maktx": "Ni Sulfamate ENIG",       "menge": 8,    "meins": "L",   "lgort": "WH-CHEM-01" },
+        { "posnr": "0080", "matnr": "CHEM-GOLD-CYANIDE",    "maktx": "Au Cyanide ENIG",         "menge": 50,   "meins": "G",   "lgort": "WH-CHEM-01" }
+      ],
+      "planned_cost_inr": 485000,
+      "std_cost_per_ea_inr": 970
+    },
+    {
+      "aufnr":   "PO-2024-001848",
+      "matnr":   "PCB-4L-FR4-150X120",
+      "maktx":   "PCB 4-Layer FR4 150x120mm — High Density",
+      "gamng":   200,
+      "gmein":   "EA",
+      "gstrs":   "2024-07-19T06:00:00+05:30",
+      "gltrs":   "2024-07-22T18:00:00+05:30",
+      "auart":   "PP01",
+      "werks":   "P001",
+      "statu":   "CRTD",
+      "statu_txt":"Created (Awaiting Release)",
+      "kostl":   "CC-PROD-001",
+      "planned_cost_inr": 320000
+    },
+    {
+      "aufnr":   "PO-2024-001849",
+      "matnr":   "PCB-6L-HIGH-SPEED",
+      "maktx":   "PCB 6-Layer High-Speed Digital — Impedance Controlled",
+      "gamng":   100,
+      "gmein":   "EA",
+      "gstrs":   "2024-07-20T06:00:00+05:30",
+      "gltrs":   "2024-07-25T18:00:00+05:30",
+      "auart":   "PP01",
+      "werks":   "P001",
+      "statu":   "CRTD",
+      "statu_txt":"Created",
+      "planned_cost_inr": 280000
+    }
+  ]
+}

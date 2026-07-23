@@ -1,0 +1,316 @@
+﻿Thursday, 29 January 2026 
+PCB manufaturing 
+Single side PCB process 
+single side 
+1.
+Incoming inspection: It comes with copper cladded & then inspected as per std. ΓåÆ for 
+approval 
+2.
+Stores ΓåÆ Copper Laminates are stored in laminate store. 
+3.
+Gerber study ΓåÆ Reviewing customer data and inputs are prepared for the productions. 
+4.
+Artwork & Screen prep ΓåÆ Photo films & screens are prepared as per the customer 
+data. 
+5.
+Material cutting ΓåÆ Bigger size copper sheets are cut into process panel size. 
+6.
+Pattern Printing ΓåÆ Circuit pattern printed over the panel surface as per customer 
+gerber. 
+7.
+Etching ΓåÆ Unwanted copper are removed from the circuits. 
+8.
+Solder Mask Printing ΓåÆ Solder mask coating done on complete panels except 
+component soldering places. 
+9.
+Legend Printing ΓåÆ Silk screen printed on the PCB i.e., component marking. 
+10.
+Guide hole ΓåÆ Location holes drilled on the panel 
+11.
+Punching ΓåÆ Cut outs and slots done on the PCB as per the customer drawing. 
+12.
+DI water cleaning ΓåÆ Water cleaning done on PCBs. 
+13.
+Bare board testing ΓåÆ 100% PCBs are tested electrically. Continuity check. 
+14.
+OSP ΓåÆ OSP coating done on exposed copper pads. 
+15.
+Riveting ΓåÆ Rivets inserted inside the hole. 
+16.
+Final inspection ΓåÆ 100% visual inspection done on PCBs. 
+17.
+Packing ΓåÆ Packing done as per the customer requirement. 
+18.
+Finished goods store ΓåÆ Packed PCBs are stored on the finished store for dispatch. 
+1
+Double sided PCB 
+1.
+Material cutting/ Baking 
+2.
+CNC Drilling 
+3.
+Deburring 
+4.
+Desmearing 
+5.
+PTH Or Black Hole 
+6.
+Photo Printing(Outer Layer) 
+7.
+CU plating 
+8.
+SES or DES 
+9.
+OL AOI  
+1.
+Via plugging 
+10. Photo Image Solder Mask(PISM) 
+11. PSIM Exposing 
+12. Edge rout Or ENIG surface finish 
+13. Electroless Nickel & Immersion AU 
+14. Legend Printing 
+15. CNC routing 
+16. Bare Board Testing 
+17. FQC/ Packing 
+Multi layered PCB process 
+1.
+Material cutting/ baking 
+2.
+Pre Cleaning 
+3.
+Photo Printing(Inner layer) 
+4.
+DES IL 
+5.
+AOI IL 
+6.
+Brown Oxide 
+7.
+ML Press 
+8.
+X ray Drill 
+9.
+Pre-Preg routing 
+10. CNC drill 
+11. Deburring 
+12. IL Press cure 
+13. Desmear 
+14. PTH 
+15. Panel Or pattern plating 
+16. Pre clean 
+17. PhotoPrinting(OL) 
+18. DES Or SES(OL) 
+19. OL AOI 
+1.
+Via Plugging 
+20. PISM 
+21. 2nd PISM/ Curing 
+22. PISM Exposing 
+23. Step Curing 
+24. CNC routing 
+25. BBT 
+26. OSP Or ENIG surface finish 
+27. FQC/ Packing 
+2
+Process Steps Detailed 
+Raw Material:- 
+CCL(FR4)- copper clad laminate, 
+A. JTR Or Travelling Guide Sheet 
+ΓÇó This contains Gerber data specifications of size to cut, for which company, automobile 
+type(like car or what?). 
+ΓÇó Batch num, Lot num, Part no, SAP no, Item code etc for tracking also. 
+ΓÇó It contains specifications like 
+ΓÇó Size, stack, Num of holes, 
+ΓÇó Type of raw material to use, 
+ΓÇó Num of layers, pre-preg customisation etc, 
+ΓÇó Steps clearly mentioned, 
+ΓÇó PTH, Legend Printing like steps have some more specifications like colour of SM or 
+Legend the location of the legend printing etc, if not specified by the customer then 
+generally what the company promises will be applied automatically. 
+ΓÇó Each step will be outlined, and which process is ongoing or completed also will be 
+tracked by the operators there. 
+B. Material Cutting 
+ΓÇó Panel size and sheet size differ as panel is the circuit borders and panel is whole big 
+sheet in which 4-5 or more circuitboards are fit into based on requirements size etc. 
+ΓÇó 2 machines cutting - details for cutting sizes are provided by customer in Gerber study 
+data that will be in SAP, which then will be converted into a JTR or travelling guide sheet 
+ΓÇó Manual cutting machine uses scale to cut approx 
+ΓÇó Then it goes to automatic chainsaw type cutting machine that accurately cuts it, 
+ΓÇó Deburring done on the panel to round the corners and remove any burr(epoxy feathers 
+or hairs sticking out) smoothen out sides and corners, 
+ΓÇó This is done to avoid delamination of 2 cu layers from the raw material in 1 panel 
+C. CNC(computer numeric control) Drilling 
+ΓÇó CNC Programmed Lines-> M(Machine) code and G(geological?, location i think, like x & 
+y plane) code, that is retrieved from ME department which gives this in pen-drive or via 
+wlan. 
+ΓÇó 126 X056474 Y543657 
+ΓÇó 127 X536533 Y385683 
+ΓÇó 128 Y5377, like this 
+ΓÇó POKA YOKE, used for safety regulations & checklist for Drill machine. 
+ΓÇó Drill Bits-> there are various tips and types of drill bits for specific purposes. 
+3
+ΓÇó Hole shape if manual drill used the holes will be only circular but then in cnc drill 
+squares also can be done. 
+ΓÇó Process->  
+ΓÇó for multilayered PCB-> 3 mount holes 
+ΓÇó For DS 4 mount holes  
+ΓÇó Types of drilling for Multilayered 
+1.
+X ray drilling 
+ΓÇó 3 mounting holes it makes, pad act as ref point 100 micron, to 
+drill at centre 3.175 (Ant 900XP2B) 
+ΓÇó Alignment-> x ray laser src, pad center 
+2.
+Laser drill 
+ΓÇó No tool just light to drill with precision 
+ΓÇó They keep a backboard below the panel before drill which is coated 
+with malenium coated wooden board so that the drill goes thru full depth of panel and 
+doesn't hit the hard base below the cardboard nd dmg the bit. 
+ΓÇó This is tracked with poke yoke checklist with sheets having data on the regrind bit 
+used and the num of holes drilled for each panel so they can compare with gerber. 
+ΓÇó Regrind 1 is re sharpened bit that has a particular life span like this many holes it can 
+still drill just like that regrind 2 and 3 based on times it is resharpened and used and 
+lifespan. 
+ΓÇó Tool life, tool magazine where the drill bits are fitted onto, 
+ΓÇó Can do 4000 holes like that, inner pad to centre they drill. 
+ΓÇó Hole checker machine, gives how many holes created according to CNC program 
+ΓÇó Types of holes 
+ΓÇó Buried hole-> in btwn layer 
+ΓÇó Blind dia 
+ΓÇó PTH-> plated thru hole, after via plating inside 
+ΓÇó Via hole->hole for all layers 
+D. Desmear-> unwanted burr inside holes removed 
+ΓÇó Panels loaded-> water rinse->sweller->permanganate, neut, mtet 
+ΓÇó Sweller-> softening of epoxy inside drilled hole wall 
+ΓÇó Permanganate-> etching of softened epoxy inside the drilled hole wall 
+E. PTH/Black hole: 
+A. Plated thru hole - (conductive) 
+ΓÇó Desmear/pth- clean drilled holes & metalize the hole wall for conductiveness 
+ΓÇó Thief hole/ wall is the outermost corners of the panel where no SM, circuits arent 
+there that will cut out after 
+A. Electroless - (non conductive) 
+B. Electrolytic - 
+B. Black hole- carbon coated 
+ΓÇó Modules 
+ΓÇó Load->pre etch->rinse->cleaner-> rinse-> BH1-> air blow off-> dryer-> rinse-> 
+conditioned->rinse->BH2-> air blow off->dryer->rinse-> micro etch->rinse->anti 
+tarnish->air blow off->rinse->dryer-> unload 
+F.
+Modules / control PLC 
+ΓÇó Recipe control 
+ΓÇó Modules cleaners rinse controls,  
+ΓÇó Temp, pr control 
+ΓÇó Gr/l, mS/cm 
+ΓÇó Modules types and parameters:(all values might differ) 
+ΓÇó Full pipeline-> para 
+ΓÇó Conveyor speed(may differ for each module). 
+ΓÇó Autodosing system of chemicals in modules(base don sqr mtr, 1 panel is 0.2sqmtr). 
+A. Loader 
+4
+B. Pre cleaning 
+ΓÇó
+C. Degreasing 
+ΓÇó Etch rate out-0.2 micron 
+ΓÇó Removes finger prints and  
+D. Water rinse 
+ΓÇó Temp on panel 
+ΓÇó Pr on panel 
+ΓÇó Flow rate 
+E. Cascade rinse 
+F.
+Microetch 
+ΓÇó Ultra rough etched out approx 1 micron CU 
+G. Drying 
+ΓÇó Temp on panel 
+ΓÇó Pr on panel 
+ΓÇó Flow rate 
+ΓÇó Temp of drying module 
+H. Unloader 
+G. Photo printing 
+A. Inner layer 
+A. Preclean (-ve film) 
+B. Lamination- a photoresist film is applied on the panel board after pre clean and 
+this process is done inside a clean room 
+C. Expose-Using photo tool which is generated in art work  panels are exposed 
+using UV light in exposing machine, 
+3.
+Black lines on the art film thru which uv light wont pass thru, where the resist 
+isn't polymerised so it will stay soft. 
+ΓÇó Transparent area where uv light falls on that resist will polymerise and become 
+hard. 
+D. DES-> 
+A. Develop-In developing process un-polymerised photo resist is removed 
+B. Etch-in etching copper below un-polymerised resist is etched  
+C. Strip-in stripping polymerised resist is removed 
+B. Outer layer pattern, (+ve film) 
+A. Preclean 
+B. Lamination 
+C. Expose-unwanted Cu is polymerised 
+D. Develop-un polymerised Cu photo resist is removed? 
+E. Cu plating- done on un polymerised region 
+F.
+SES- 
+A. Strip- stripping of polymerised area 
+B. Etch- unwanted Cu below polymetside dry film 
+C. Strip- resist is removed 
+C. Outer layer panel, (-ve film) 
+A. Cu plating 
+B. Preclean 
+C. Lamiantion 
+D. Expose- wanted Cu is polymerised 
+E. DES 
+A. Develop- unpolymerised resist removed 
+B. Etch- unwanted Cu removed 
+C. Strip-stripping of polymerised area leaving wanted Cu 
+ΓÇó DFPR- dry film photo resist ( resist or dry film both are same) 
+ΓÇó Dry film is a light-sensitive plastic layer 
+ΓÇó Laminated on copper using heat + pressure 
+5
+ΓÇó Protects copper during etching 
+ΓÇó Steps-> 
+1.
+Copper-clad board is cleaned 
+2.
+Dry film photoresist is applied 
+3.
+Artwork (circuit design) is placed 
+4.
+UV light exposure 
+5.
+Developing ΓåÆ Etching ΓåÆ Stripping 
+H. Photo printing -> Develop-Etch-Strip (Inner 
+Layer) 
+1.
+Loader 
+2.
+Pre clean = cleaner->rinse->predip 
+3.
+MicroEtch->rinse->Acid rinse->rinse1&2 
+4.
+Dryer module 
+5.
+Clean room-> IL Photo Printing 
+6.
+Out of clean room-> developing 
+ΓÇó When coming out of the clean room in IL DES, panel looks in 2 colours blue 
+area(Polymerised/hardened) so here circuit shld be there 
+ΓÇó Grey area (UnPolymerized/soft photoresist) where UV not exposed, where circuit 
+isnt there 
+ΓÇó After developer(developer 1&2 modules) on panel grey areas removed photo 
+resist soft showing bare CU where circuit wont be there. 
+7.
+Etching->Then etching that bare CU is etched out, giving yellow colour wherever 
+CU not needed places 
+ΓÇó Yellow beside circuits clad after cu etched out 
+8.
+Stripping->Now stripping hardened/ blue areas photoresist is stripped-> showing 
+bare CU where circuits are needed 
+9.
+AOI-> IL done checking for defects based on light reflections and wavelength With 
+RGB. 
+10. Unloader 
+I.
+Panel or pattern plating 
+Panel plating
+Pattern plating
+Cu is plated unif

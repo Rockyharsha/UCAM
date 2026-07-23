@@ -1,0 +1,105 @@
+[
+  {
+    "ocrFieldName": "PCB Finished Thickness (mm)",
+    "sapFieldName": "U_Laminatethick",
+    "description": "Maps PCB Finished Thickness to SAP field U_Laminatethick"
+  },
+  {
+    "ocrFieldName": "PTH or NPTH",
+    "sapFieldName": "U_OPTHC",
+    "description": "Maps PTH/NPTH to SAP field U_OPTHC"
+  },
+  {
+    "ocrFieldName": "Final Finish Side",
+    "sapFieldName": "U_FinFinSid",
+    "description": "Maps Final Finish Side to SAP field U_FinFinSid"
+  },
+  {
+    "ocrFieldName": "SM Curing Type",
+    "sapFieldName": "U_SMType",
+    "description": "Maps SM Curing Type to SAP field U_SMType"
+  },
+  {
+    "ocrFieldName": "SM Finish SS",
+    "sapFieldName": "U_SMFSS",
+    "description": "Maps SM Finish Solder Side to SAP field U_SMFSS"
+  },
+  {
+    "ocrFieldName": "SM Finish CS",
+    "sapFieldName": "U_SMFinCS",
+    "description": "Maps SM Finish Component Side to SAP field U_SMFinCS"
+  },
+  {
+    "ocrFieldName": "SM Color SS",
+    "sapFieldName": "U_SMCSS",
+    "description": "Maps SM Color Solder Side to SAP field U_SMCSS"
+  },
+  {
+    "ocrFieldName": "SM Color CS",
+    "sapFieldName": "U_SMColCS",
+    "description": "Maps SM Color Component Side to SAP field U_SMColCS"
+  },
+  {
+    "ocrFieldName": "Legend Color Component Side",
+    "sapFieldName": "U_LegendPrinting",
+    "description": "Maps Legend Color Component Side to SAP field U_LegendPrinting"
+  },
+  {
+    "ocrFieldName": "Legend Color Solder side",
+    "sapFieldName": "U_LegendPrintingSS",
+    "description": "Maps Legend Color Solder Side to SAP field U_LegendPrintingSS"
+  },
+  {
+    "ocrFieldName": "UL Logo Required",
+    "sapFieldName": "U_ULLogoE",
+    "description": "Maps UL Logo Required to SAP field U_ULLogoE"
+  },
+  {
+    "ocrFieldName": "Scoring Required",
+    "sapFieldName": "U_Scoringreq",
+    "description": "Maps Scoring Required to SAP field U_Scoringreq"
+  },
+  {
+    "ocrFieldName": "Via Filling Type",
+    "sapFieldName": "U_ViaFillTy",
+    "description": "Maps Via Filling Type to SAP field U_ViaFillTy"
+  },
+  {
+    "ocrFieldName": "Via-in-Pad Technology Required",
+    "sapFieldName": "U_Viainpadtecreq",
+    "description": "Maps Via-in-Pad Technology Required to SAP field U_Viainpadtecreq"
+  },
+  {
+    "ocrFieldName": "Peelable Mask Required",
+    "sapFieldName": "U_PeeSM",
+    "description": "Maps Peelable Mask Required to SAP field U_PeeSM"
+  },
+  {
+    "ocrFieldName": "Carbon Printing Required",
+    "sapFieldName": "U_CI",
+    "sqlFieldType": "DDL",
+    "listValues": ["No", "Yes"],
+    "databaseTable": "rfq_defvalue.u_ci",
+    "description": "Maps Carbon Printing Required to SAP field U_CI"
+  },
+  {
+    "ocrFieldName": "Controlled impedance Required",
+    "sapFieldName": "U_Controlimpreq",
+    "description": "Maps Controlled Impedance Required to SAP field U_Controlimpreq"
+  },
+  {
+    "ocrFieldName": "PTH Slots/Cutouts Required",
+    "sapFieldName": "U_Pthslots",
+    "description": "Maps PTH Slots/Cutouts Required to SAP field U_Pthslots"
+  },
+  {
+    "ocrFieldName": "Edge Plating Required",
+    "sapFieldName": "U_Edgeplatreq",
+    "description": "Maps Edge Plating Required to SAP field U_Edgeplatreq"
+  },
+  {
+    "ocrFieldName": "Press Fit",
+    "sapFieldName": "U_Pressfit",
+    "description": "Maps Press Fit to SAP field U_Pressfit"
+  }
+]

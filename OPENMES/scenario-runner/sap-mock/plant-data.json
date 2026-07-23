@@ -1,0 +1,49 @@
+{
+  "_comment": "SAP Plant Data — Ascent Circuits Pvt Ltd. Mirrors ISA-95 hierarchy seeded in OpenMES.",
+  "company_code":  "ACPL",
+  "company_name":  "Ascent Circuits Pvt Ltd",
+  "plant":         "P001",
+  "plant_name":    "Ascent Circuits — Bangalore PCB Fabrication Plant",
+  "address":       "Plot No. 47, Electronic City Phase II, Bangalore 560100, India",
+  "currency":      "INR",
+  "timezone":      "Asia/Kolkata",
+  "work_centers": [
+    { "arbpl": "MAT-CUT",   "arbplbez": "Material Cutting",         "kostl": "CC-PROD-001",    "capacity_hrs_day": 16, "shift_model": "2-shift" },
+    { "arbpl": "CNC-DRL",   "arbplbez": "CNC Drilling",             "kostl": "CC-PROD-001",    "capacity_hrs_day": 24, "shift_model": "3-shift", "machines": 4 },
+    { "arbpl": "DESMEAR",   "arbplbez": "Desmear Chemical Line",    "kostl": "CC-PLATING-001", "capacity_hrs_day": 24, "shift_model": "3-shift" },
+    { "arbpl": "PTH-BH",    "arbplbez": "PTH / Black Hole",         "kostl": "CC-PLATING-001", "capacity_hrs_day": 24, "shift_model": "3-shift" },
+    { "arbpl": "IL-PHOTO",  "arbplbez": "Inner Layer Photo Print",  "kostl": "CC-PROD-001",    "capacity_hrs_day": 16, "shift_model": "2-shift", "clean_room": true },
+    { "arbpl": "IL-AOI",    "arbplbez": "Inner Layer AOI",          "kostl": "CC-PROD-001",    "capacity_hrs_day": 16, "shift_model": "2-shift" },
+    { "arbpl": "LAMINATE",  "arbplbez": "Lamination / Pressing",    "kostl": "CC-PROD-001",    "capacity_hrs_day": 16, "shift_model": "2-shift" },
+    { "arbpl": "OL-PHOTO",  "arbplbez": "Outer Layer Photo Print",  "kostl": "CC-PROD-001",    "capacity_hrs_day": 16, "shift_model": "2-shift", "clean_room": true },
+    { "arbpl": "OL-AOI",    "arbplbez": "Outer Layer AOI",          "kostl": "CC-PROD-001",    "capacity_hrs_day": 16, "shift_model": "2-shift" },
+    { "arbpl": "PISM",      "arbplbez": "Solder Mask (PISM)",       "kostl": "CC-PROD-001",    "capacity_hrs_day": 16, "shift_model": "2-shift" },
+    { "arbpl": "LEGEND",    "arbplbez": "Legend / Silkscreen",      "kostl": "CC-PROD-001",    "capacity_hrs_day": 8,  "shift_model": "1-shift" },
+    { "arbpl": "SF-FINISH", "arbplbez": "Surface Finish (ENIG/OSP)","kostl": "CC-PLATING-001", "capacity_hrs_day": 24, "shift_model": "3-shift" },
+    { "arbpl": "CNC-ROUTE", "arbplbez": "CNC Routing / V-Score",   "kostl": "CC-PROD-001",    "capacity_hrs_day": 16, "shift_model": "2-shift" },
+    { "arbpl": "BBT",       "arbplbez": "Bare Board Test (BBT)",    "kostl": "CC-PROD-001",    "capacity_hrs_day": 16, "shift_model": "2-shift", "machines": 2 },
+    { "arbpl": "FQC-PACK",  "arbplbez": "Final QC & Packing",       "kostl": "CC-PROD-001",    "capacity_hrs_day": 8,  "shift_model": "1-shift" },
+    { "arbpl": "MAINT-GEN", "arbplbez": "General Maintenance",      "kostl": "CC-MAINT-001",   "capacity_hrs_day": 24, "shift_model": "3-shift" }
+  ],
+  "storage_locations": [
+    { "lgort": "WH-RM-01",    "lgobe": "Raw Material Warehouse",       "lgtyp": "OPEN", "area_sqm": 200 },
+    { "lgort": "WH-CHEM-01",  "lgobe": "Chemical & Hazmat Store",      "lgtyp": "CHEM", "area_sqm": 80,  "ventilated": true },
+    { "lgort": "WH-WIP-01",   "lgobe": "Work-in-Progress Rack Store",  "lgtyp": "WIP",  "area_sqm": 120 },
+    { "lgort": "WH-FG-01",    "lgobe": "Finished Goods Store",          "lgtyp": "FG",   "area_sqm": 150 },
+    { "lgort": "MAINT-STORE", "lgobe": "Maintenance Spare Parts Store", "lgtyp": "OPEN", "area_sqm": 40  },
+    { "lgort": "SCRAP-YARD",  "lgobe": "Scrap Disposal Holding Area",   "lgtyp": "SCRAP","area_sqm": 30  },
+    { "lgort": "QUALITY-HLD", "lgobe": "Quality Hold Area",             "lgtyp": "QUAL", "area_sqm": 50  }
+  ],
+  "cost_centers": [
+    { "kostl": "CC-PROD-001",    "ktext": "PCB Production — General",    "bukrs": "ACPL", "kokrs": "ACPL" },
+    { "kostl": "CC-PLATING-001", "ktext": "Plating & Chemical Lines",    "bukrs": "ACPL", "kokrs": "ACPL" },
+    { "kostl": "CC-MAINT-001",   "ktext": "Plant Maintenance",           "bukrs": "ACPL", "kokrs": "ACPL" },
+    { "kostl": "CC-QC-001",      "ktext": "Quality Control & Inspection","bukrs": "ACPL", "kokrs": "ACPL" },
+    { "kostl": "CC-SCRAP-001",   "ktext": "Scrap & Disposal",            "bukrs": "ACPL", "kokrs": "ACPL" }
+  ],
+  "shifts": [
+    { "schicht": "A", "name": "Morning Shift",   "start": "06:00", "end": "14:00" },
+    { "schicht": "B", "name": "Afternoon Shift", "start": "14:00", "end": "22:00" },
+    { "schicht": "C", "name": "Night Shift",     "start": "22:00", "end": "06:00" }
+  ]
+}

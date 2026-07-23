@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MES × SAP Scenario Runner — Ascent Circuits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-0:   #080c10;
+  --bg-1:   #0d1117;
+  --bg-2:   #161b22;
+  --bg-3:   #21262d;
+  --bg-4:   #2d333b;
+  --border: #30363d;
+  --border-muted: #21262d;
+  --text-1: #e6edf3;
+  --text-2: #c9d1d9;
+  --text-3: #8b949e;
+  --text-4: #6e7681;
+  --blue:   #58a6ff;
+  --blue-dim:#1f6feb;
+  --green:  #3fb950;
+  --green-dim:#238636;
+  --orange: #f0883e;
+  --orange-dim:#b35900;
+  --red:    #f85149;
+  --red-dim:#8b1a1a;
+  --purple: #bc8cff;
+  --yellow: #e3b341;
+  --teal:   #39d353;
+  --sidebar-w: 300px;
+  --header-h: 60px;
+  --calllog-h: 220px;
+}
+
+html, body { height: 100%; overflow: hidden; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg-1);
+  color: var(--text-1);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── HEADER ─────────────────────────────────────────────────────────────── */
+header {
+  height: var(--header-h);
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 16px;
+  flex-shrink: 0;
+  z-index: 10;
+}
+.logo {
+  display: flex; align-items: center; gap: 10px;
+  font-weight: 700; font-size: 15px; letter-spacing: -.2px;
+}
+.logo-icon { font-size: 24px; }
+.logo-sub { font-weight: 400; color: var(--text-3); font-size: 13px; }
+.header-sep { width: 1px; height: 28px; background: var(--border); margin: 0 4px; }
+
+.server-status {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 12px; color: var(--text-3);
+}
+.status-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--text-4);
+  transition: background .3s;
+}
+.status-dot.online  { background: var(--green); box-shadow: 0 0 0 3px rgba(63,185,80,.2); }
+.status-dot.offline { background: var(--red); }
+
+.header-stats {
+  margin-left: auto;
+  display: flex; gap: 20px;
+}
+.stat-item { text-align: center; }
+.stat-num  { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--blue); }
+.stat-lbl  { font-size: 10px; color: var(--text-4); text-transform: uppercase; letter-spacing: .5px; }
+
+/* ── LAYOUT ─────────────────────────────────────────────────────────────── */
+.layout {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+/* ── SIDEBAR ─────────────────────────────────────────────────────────────── */
+.sidebar {
+  width: var(--sidebar-w);
+  flex-shrink: 0;
+  background: var(--bg-2);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  padding: 12px 0;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+.sidebar-label {
+  padding: 8px 16px 6px;
+  font-size: 11px; text-transform: uppercase; letter-spacing: .8px;
+  color: var(--text-4); font-weight: 600;
+}
+
+.scenario-item {
+  padding: 10px 14px;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+  transition: all .18s;
+  display: flex; align-items: flex-start; gap: 10px;
+  position: relative;
+}
+.scenario-item:hover { background: var(--bg-3); }
+.scenario-item.active {
+  background: rgba(88,166,255,.08);
+  border-left-color: var(--blue);
+}
+.scenario-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+.scenario-meta { flex: 1; min-width: 0; }
+.scenario-name {
+  font-size: 13px; font-weight: 600; color: var(--text-1);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.scenario-desc {
+  font-size: 11px; color: var(--text-3); margin-top: 2px;
+  line-height: 1.4;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.scenario-badge {
+  background: var(--bg-4); border-radius: 10px;
+  font-size: 10px; font-weight: 600; color: var(--text-3);
+  padding: 1px 7px; white-space: nowrap;
+  min-width: 22px; text-align: center;
+  align-self: flex-start; margin-top: 2px;
+}
+.scenario-badge.has-runs { background: rgba(88,166,255,.15); color: var(--blue); }
+
+/* ── MAIN CONTENT ────────────────────────────────────────────────────────── */
+.main-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 28px;
+}
+.main-content::-webkit-scrollbar { width: 5px; }
+.main-content::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+/* WELCOME STATE */
+.welcome {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; height: 100%; text-align: center;
+  gap: 16px;
+}
+.welcome-icon { font-size: 60px; filter: grayscale(.3); }
+.welcome h2 { font-size: 22px; font-weight: 600; color: var(--text-2); }
+.welcome p  { color: var(--text-3); font-size: 14px; max-width: 420px; line-height: 1.6; }
+.welcome-hint {
+  margin-top: 8px;
+  padding: 10px 20px; border-radius: 8px;
+  background: var(--bg-2); border: 1px solid var(--border);
+  font-size: 12px; color: var(--text-4);
+}
+
+/* SCENARIO HEADER */
+.scenario-header {
+  display: flex; align-items: flex-start; gap: 16px;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-muted);
+}
+.scenario-header-icon { font-size: 36px; }
+.scenario-header-info { flex: 1; }
+.scenario-header-info h1 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+.scenario-header-info p  { font-size: 13px; color: var(--text-3); line-height: 1.5; }
+.scenario-tags { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.tag {
+  font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px;
+  padding: 2px 8px; border-radius: 20px; border: 1px solid;
+}
+.tag-pp     { color: var(--blue);   border-color: rgba(88,166,255,.4);  background: rgba(88,166,255,.08); }
+.tag-qm     { color: var(--yellow); border-color: rgba(227,179,65,.4);  background: rgba(227,179,65,.08); }
+.tag-pm     { color: var(--orange); border-color: rgba(240,136,62,.4);  background: rgba(240,136,62,.08); }
+.tag-mm     { color: var(--green);  border-color: rgba(63,185,80,.4);   background: rgba(63,185,80,.08); }
+.tag-co     { color: var(--purple); border-color: rgba(188,140,255,.4); background: rgba(188,140,255,.08); }
+.tag-bidi   { color: var(--teal);   border-color: rgba(57,211,83,.4);   background: rgba(57,211,83,.08); }
+.tag-default{ color: var(--text-3); border-color: var(--border);        background: var(--bg-3); }
+
+.run-btn {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 20px; border-radius: 8px; border: none; cursor: pointer;
+  font-size: 14px; font-weight: 600; font-family: inherit;
+  background: var(--blue-dim); color: #fff;
+  transition: all .2s;
+  white-space: nowrap; flex-shrink: 0;
+}
+.run-btn:hover { background: var(--blue); transform: translateY(-1px); }
+.run-btn:disabled { background: var(--bg-4); color: var(--text-4); cursor: not-allowed; transform: none; }
+.run-btn.running { background: var(--bg-4); color: var(--text-3); animation: pulse-btn 1.5s infinite; }
+
+@keyframes pulse-btn {
+  0%,100% { opacity: .8; }
+  50% { opacity: 1; }
+}
+
+/* ── STEP TIMELINE ────────────────────────────────────────────────────────── */
+.timeline { display: flex; flex-direction: column; gap: 0; }
+
+.step-wrap {
+  display: flex; gap: 0;
+  opacity: 0; transform: translateY(16px);
+  transition: opacity .4s, transform .4s;
+}
+.step-wrap.visible { opacity: 1; transform: translateY(0); }
+
+.step-spine {
+  width: 48px; flex-shrink: 0;
+  display: flex; flex-direction: column; align-items: center;
+}
+.spine-dot {
+  width: 24px; height: 24px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; flex-shrink: 0;
+  border: 2px solid;
+  background: var(--bg-1);
+  transition: all .3s;
+  z-index: 1;
+}
+.spine-line {
+  width: 2px; flex: 1;
+  background: var(--border-muted);
+  min-height: 16px;
+}
+.step-wrap:last-child .spine-line { display: none; }
+
+/* Step states */
+.step-wrap.pending   .spine-dot { border-color: var(--border); color: var(--text-4); }
+.step-wrap.running   .spine-dot { border-color: var(--blue); color: var(--blue); animation: spin-dot 1s linear infinite; }
+.step-wrap.done-ok   .spine-dot { border-color: var(--green);  color: var(--green);  background: rgba(63,185,80,.12); }
+.step-wrap.done-warn .spine-dot { border-color: var(--yellow); color: var(--yellow); background: rgba(227,179,65,.12); }
+.step-wrap.done-fail .spine-dot { border-color: var(--red);    color: var(--red);    background: rgba(248,81,73,.12); }
+
+.step-wrap.running   .spine-line { background: linear-gradient(var(--blue), var(--border-muted)); }
+.step-wrap.done-ok   .spine-line { background: linear-gradient(var(--green), var(--border-muted)); }
+.step-wrap.done-warn .spine-line { background: linear-gradient(var(--yellow), var(--border-muted)); }
+.step-wrap.done-fail .spine-line { background: linear-gradient(var(--red), var(--border-muted)); }
+
+@keyframes spin-dot {
+  0%   { box-shadow: 0 0 0 0 rgba(88,166,255,.6); }
+  70%  { box-shadow: 0 0 0 8px rgba(88,166,255,0); }
+  100% { box-shadow: 0 0 0 0 rgba(88,166,255,0); }
+}
+
+.step-card {
+  flex: 1;
+  background: var(--bg-2);
+  border: 1px solid var(--border-muted);
+  border-radius: 10px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  transition: border-color .3s;
+}
+.step-wrap.done-ok   .step-card { border-color: rgba(63,185,80,.25); }
+.step-wrap.done-warn .step-card { border-color: rgba(227,179,65,.25); }
+.step-wrap.done-fail .step-card { border-color: rgba(248,81,73,.25); }
+.step-wrap.running   .step-card { border-color: rgba(88,166,255,.4); }
+
+.step-card-top {
+  padding: 12px 14px 10px;
+  display: flex; align-items: flex-start; gap: 10px;
+}
+.dir-badge {
+  padding: 2px 9px; border-radius: 20px;
+  font-size: 10px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .5px; white-space: nowrap; flex-shrink: 0;
+  font-family: 'JetBrains Mono', monospace;
+}
+.dir-mes-sap { background: rgba(88,166,255,.15);  color: var(--blue);   }
+.dir-sap-mes { background: rgba(240,136,62,.15);  color: var(--orange); }
+.dir-mes     { background: rgba(188,140,255,.12); color: var(--purple); }
+
+.step-title { font-size: 13px; font-weight: 600; color: var(--text-1); }
+.step-desc  { font-size: 12px; color: var(--text-3); margin-top: 3px; line-height: 1.5; }
+
+/* API call block */
+.api-call-block {
+  margin: 0 14px 12px;
+  border: 1px solid var(--border-muted);
+  border-radius: 8px;
+  overflow: hidden;
+  font-family: 'JetBrains Mono', monospace;
+}
+.api-call-header {
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 12px;
+  background: var(--bg-3);
+  font-size: 11px;
+  cursor: pointer;
+  user-select: none;
+}
+.api-call-header:hover { background: var(--bg-4); }
+.http-method {
+  padding: 1px 7px; border-radius: 4px; font-size: 10px; font-weight: 700;
+}
+.method-GET  { background: rgba(63,185,80,.2);  color: var(--green); }
+.method-POST { background: rgba(88,166,255,.2); color: var(--blue); }
+.method-PUT  { background: rgba(227,179,65,.2); color: var(--yellow); }
+.method-DEL  { background: rgba(248,81,73,.2);  color: var(--red); }
+.api-endpoint { color: var(--text-2); font-size: 11px; flex: 1; }
+.api-toggle   { color: var(--text-4); font-size: 10px; margin-left: auto; }
+
+.api-body {
+  padding: 10px 12px;
+  background: var(--bg-0);
+  font-size: 11px; color: var(--text-3);
+  line-height: 1.6;
+  max-height: 180px;
+  overflow-y: auto;
+  display: none;
+}
+.api-body.expanded { display: block; }
+
+/* Calling SAP indicator */
+.calling-sap {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 14px; font-size: 12px; color: var(--blue);
+  background: rgba(88,166,255,.06);
+}
+.calling-sap.hidden { display: none; }
+.calling-dots { display: inline-flex; gap: 3px; }
+.calling-dots span {
+  width: 4px; height: 4px; border-radius: 50%; background: var(--blue);
+  animation: bounce-dot .8s ease-in-out infinite;
+}
+.calling-dots span:nth-child(2) { animation-delay: .15s; }
+.calling-dots span:nth-child(3) { animation-delay: .30s; }
+@keyframes bounce-dot {
+  0%,100% { transform: translateY(0); opacity: .4; }
+  50%      { transform: translateY(-4px); opacity: 1; }
+}
+
+/* SAP response block */
+.sap-response {
+  margin: 0 14px 12px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(88,166,255,.2);
+  display: none;
+}
+.sap-response.visible { display: block; }
+.sap-response-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 6px 12px;
+  background: rgba(88,166,255,.08);
+  font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px;
+  color: var(--blue);
+}
+.sap-latency { color: var(--text-4); font-family: 'JetBrains Mono', monospace; }
+.sap-response-body {
+  padding: 10px 12px;
+  background: var(--bg-0);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: #a5d6a7;
+  line-height: 1.6;
+  max-height: 200px; overflow-y: auto;
+  white-space: pre-wrap;
+}
+
+/* Outcome bar */
+.outcome-bar {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 14px;
+  font-size: 12px; font-weight: 500;
+  border-top: 1px solid var(--border-muted);
+  display: none;
+}
+.outcome-bar.visible { display: flex; }
+.outcome-icon { font-size: 14px; }
+.outcome-ok   { color: var(--green);  background: rgba(63,185,80,.06); }
+.outcome-warn { color: var(--yellow); background: rgba(227,179,65,.06); }
+.outcome-fail { color: var(--red);    background: rgba(248,81,73,.06); }
+
+/* ── SUMMARY PANEL ───────────────────────────────────────────────────────── */
+.summary-panel {
+  margin-top: 20px;
+  padding: 16px 18px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  display: none;
+}
+.summary-panel.visible { display: block; animation: slide-up .4s ease; }
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.summary-title { font-size: 13px; font-weight: 700; color: var(--text-1); margin-bottom: 12px; }
+.summary-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+}
+.summary-stat {
+  background: var(--bg-3); border-radius: 8px; padding: 12px;
+  text-align: center;
+}
+.summary-stat-num { font-size: 24px; font-weight: 700; }
+.summary-stat-lbl { font-size: 11px; color: var(--text-3); margin-top: 2px; }
+.sap-calls-list { margin-top: 12px; }
+.sap-call-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--border-muted);
+  font-size: 12px;
+}
+.sap-call-item:last-child { border-bottom: none; }
+
+/* ── CALL LOG PANEL ──────────────────────────────────────────────────────── */
+.calllog-panel {
+  height: var(--calllog-h);
+  background: var(--bg-0);
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+  display: flex; flex-direction: column;
+}
+.calllog-header {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 14px;
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--border);
+  font-size: 12px; font-weight: 600;
+  flex-shrink: 0;
+}
+.calllog-header .cl-badge {
+  background: var(--bg-3); color: var(--text-3);
+  border-radius: 10px; font-size: 10px; padding: 1px 7px;
+}
+.calllog-header .cl-clear {
+  margin-left: auto; font-size: 11px; color: var(--text-4);
+  cursor: pointer; padding: 2px 8px; border-radius: 4px;
+  background: none; border: 1px solid var(--border-muted);
+  font-family: inherit;
+  transition: all .2s;
+}
+.calllog-header .cl-clear:hover { background: var(--bg-3); color: var(--text-2); }
+
+.calllog-body {
+  flex: 1; overflow-y: auto; padding: 4px 0;
+}
+.calllog-body::-webkit-scrollbar { width: 3px; }
+.calllog-body::-webkit-scrollbar-thumb { background: var(--border); }
+
+.cl-entry {
+  display: flex; align-items: center; gap: 8px;
+  padding: 4px 14px;
+  font-size: 11px;
+  border-bottom: 1px solid var(--border-muted);
+  transition: background .15s;
+  font-family: 'JetBrains Mono', monospace;
+  animation: cl-slide .25s ease;
+}
+@keyframes cl-slide {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.cl-entry:hover { background: var(--bg-2); }
+.cl-id    { color: var(--text-4); min-width: 28px; }
+.cl-time  { color: var(--text-4); min-width: 80px; }
+.cl-dir   { min-width: 80px; font-weight: 600; }
+.cl-mes-sap { color: var(--blue); }
+.cl-sap-mes { color: var(--orange); }
+.cl-method { min-width: 36px; font-weight: 600; }
+.cl-get  { color: var(--green); }
+.cl-post { color: var(--blue); }
+.cl-put  { color: var(--yellow); }
+.cl-endpoint { color: var(--text-2); flex: 1; }
+.cl-latency  { color: var(--text-4); min-width: 50px; text-align: right; }
+
+.cl-empty {
+  text-align: center; color: var(--text-4); font-size: 12px;
+  padding: 24px; font-family: 'Inter', sans-serif;
+}
+
+/* ── PROGRESS BAR ────────────────────────────────────────────────────────── */
+.progress-bar-wrap {
+  height: 3px; background: var(--border-muted);
+  flex-shrink: 0;
+}
+.progress-bar {
+  height: 100%; background: var(--blue);
+  transition: width .5s ease;
+  width: 0%;
+}
+
+/* scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <span class="logo-icon">🏭</span>
+    <div>
+      <div>MES × SAP Scenario Runner</div>
+      <div class="logo-sub">Ascent Circuits — PCB Manufacturing Integration Demo</div>
+    </div>
+  </div>
+  <div class="header-sep"></div>
+  <div class="server-status">
+    <div class="status-dot" id="statusDot"></div>
+    <span id="statusText">Checking SAP server…</span>
+  </div>
+  <div class="header-stats">
+    <div class="stat-item">
+      <div class="stat-num" id="statRuns">0</div>
+      <div class="stat-lbl">Scenarios Run</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" id="statCalls">0</div>
+      <div class="stat-lbl">SAP Calls Made</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" id="statSteps">0</div>
+      <div class="stat-lbl">Steps Executed</div>
+    </div>
+  </div>
+</header>
+
+<!-- PROGRESS BAR -->
+<div class="progress-bar-wrap">
+  <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-label">Scenarios</div>
+  </nav>
+
+  <!-- MAIN WRAP -->
+  <div class="main-wrap">
+    <div class="main-content" id="mainContent">
+      <div class="welcome">
+        <div class="welcome-icon">⚡</div>
+        <h2>Select a Scenario to Begin</h2>
+        <p>Each scenario demonstrates how OpenMES interacts with SAP — showing the exact API calls, data exchanged, and direction of each integration step.</p>
+        <div class="welcome-hint">
+          💡 Start the SAP mock server: <strong>cd scenario-runner &amp;&amp; npm install &amp;&amp; npm start</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- CALL LOG -->
+    <div class="calllog-panel">
+      <div class="calllog-header">
+        <span>⚡ Live SAP Call Log</span>
+        <span class="cl-badge" id="callBadge">0</span>
+        <button class="cl-clear" onclick="clearLog()">Clear</button>
+      </div>
+      <div class="calllog-body" id="callLogBody">
+        <div class="cl-empty">No calls yet — run a scenario to see live SAP ↔ MES exchanges</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─────────────────────────────────────────────────────────────────────────────
+// SCENARIO DATA
+// ─────────────────────────────────────────────────────────────────────────────
+
+const BASE = 'http://localhost:3333';
+
+const SCENARIOS = [
+  {
+    id: 1, icon: '📋',
+    name: 'Work Order Release',
+    shortDesc: 'SAP PP releases a production order into MES',
+    tags: [['PP','pp'],['Work Orders','default'],['SAP→MES','default']],
+    steps: [
+      {
+        dir: 'SAP→MES', module: 'SAP PP',
+        title: 'SAP PP releases production order',
+        desc: 'SAP PP automatically releases order PO-2024-001847 for 500 PCB 2L panels and pushes it to MES via outbound RFC webhook.',
+        apiCall: { method: 'GET', endpoint: `${BASE}/api/sap/simulate/production-order-release/PO-2024-001847`, display: 'SAP PUSH → /mes-webhook/production-order-release' },
+        outcome: 'ok', outcomeText: 'MES receives order — 500 × PCB-2L-FR4-100X80'
+      },
+      {
+        dir: 'MES', module: 'MES Planning',
+        title: 'Validate order & check material availability',
+        desc: 'MES validates the incoming production order, checks local stock for all BOM items (CCL sheets, drill bits, chemicals).',
+        outcome: 'ok', outcomeText: 'All materials in stock — CCL: 620 SHT ✓, Drill Bits: 350 EA ✓'
+      },
+      {
+        dir: 'MES→SAP', module: 'SAP MM',
+        title: 'Fetch material master specs from SAP MM',
+        desc: 'MES requests full material specifications for CCL-FR4-1.6-CU35 from SAP MM — needed for quality acceptance criteria.',
+        apiCall: { method: 'GET', endpoint: `${BASE}/api/sap/material-master/CCL-FR4-1.6-CU35`, display: 'GET /api/sap/material-master/CCL-FR4-1.6-CU35' },
+        outcome: 'ok', outcomeText: 'Specs received — Tg=135°C, Cu=305g/m², IPC-4101/26'
+      },
+      {
+        dir: 'MES', module: 'MES Production',
+        title: 'Create work order & assign to CNC-DRL line',
+        desc: 'MES creates WO-2024-001847, assigns start station to CNC-DRL, schedules morning shift crew of 3 operators.',
+        outcome: 'ok', outcomeText: 'WO-2024-001847 created → CNC-DRL → Morning Shift'
+      },
+      {
+        dir: 'MES', module: 'MES Alerts',
+        title: 'Notify operators and supervisor',
+        desc: 'Push notifications dispatched to 3 CNC Operators and Line Supervisor Kumar S. Route card loaded on shop floor terminals.',
+        outcome: 'ok', outcomeText: '3 operators notified, route card visible on terminals'
+      },
+      {
+        dir: 'MES→SAP', module: 'SAP PP',
+        title: 'Confirm WO acceptance back to SAP PP',
+        desc: 'MES sends a status update to SAP PP confirming the production order has been accepted, line assigned, and is now In-Progress.',
+        apiCall: { method: 'POST', endpoint: `${BASE}/api/sap/production-orders/PO-2024-001847/status-update`, body: { mes_wo: 'WO-2024-001847', status: 'IN_PROGRESS', line: 'CNC-DRL', shift: 'MORNING' }, display: 'POST /api/sap/production-orders/PO-2024-001847/status-update' },
+        outcome: 'ok', outcomeText: 'SAP PO status updated → PREL (Production Released in MES)'
+      }
+    ]
+  },
+  {
+    id: 2, icon: '🔬',
+    name: 'Inbound Material Inspection',
+    shortDesc: 'SAP MM goods receipt triggers QC inspection in MES',
+    tags: [['QM','qm'],['MM','mm'],['Inspection','default'],['Bidirectional','bidi']],
+    steps: [
+      {
+        dir: 'SAP→MES', module: 'SAP MM',
+        title: 'Goods receipt notification from SAP MM',
+        desc: 'SAP MM posts a goods receipt for 500 sheets of CCL-FR4-1.6-CU35 (Batch CCL-20240718) and triggers MES QC inspection.',
+        apiCall: { method: 'GET', endpoint: `${BASE}/api/sap/simulate/goods-receipt/CCL-FR4-1.6-CU35`, display: 'SAP PUSH → /mes-webhook/goods-receipt' },
+        outcome: 'ok', outcomeText: 'GR-2024-5891034 received — 500 SHT CCL in WH-RM-01'
+      },
+      {
+        dir: 'MES→SAP', module: 'SAP MM',
+        title: 'Fetch material master for QC acceptance criteria',
+        desc: 'MES QC module requests material specifications from SAP MM — thickness tolerance, Cu weight, Tg rating.',
+        apiCall: { method: 'GET', endpoint: `${BASE}/api/sap/material-master/CCL-FR4-1.6-CU35`, display: 'GET /api/sap/material-master/CCL-FR4-1.6-CU35' },
+        outcome: 'ok', outcomeText: 'Specs: Cu=35µm, thickness=1.6mm, Tg=135°C'
+      },
+      {
+        dir: 'MES→SAP', module: 'SAP QM',
+        title: 'Fetch inspection plan from SAP QM',
+        desc: 'MES requests SAP QM for the material-specific inspection plan (characteristics, sample size, AQL level).',
+        apiCall: { method: 'GET', endpoint: `${BASE}/api/sap/inspection-plans/CCL-FR4-1.6-CU35`, display: 'GET /api/sap/inspection-plans/CCL-FR4-1.6-CU35' },
+        outcome: 'ok', outcomeText: '3 characteristics loaded: Cu thickness, isolation resistance, bow/twist'
+      },
+      {
+        dir: 'MES', module: 'MES QC',
+        title: 'Create inspection record & assign inspector',
+        desc: 'MES creates INS-2024-0891, assigns QC Inspector Priya Sharma, loads inspection plan on her terminal.',
+        outcome: 'ok', outcomeText: 'INS-2024-0891 created → Assigned to P.Sharma'
+      },
+      {
+        dir: 'MES', module: 'MES QC',
+        title: 'Inspector records measurements (5 samples)',
+        desc: 'Inspector measures Cu thickness: 28.2, 27.9, 28.5, 28.1, 27.8 µm. Specification: ≥ 35µm. All 5 samples FAIL.',
+        outcome: 'fail', outcomeText: '⚠️ All 5 samples below 35µm spec — LOT REJECTED'
+      },
+      {
+        dir: 'MES→SAP', module: 'SAP QM',
+        title: 'Create Quality Notification in SAP QM',
+        desc: 'MES auto-creates a SAP QM Q1 quality notification documenting the failed lot with defect codes and measurement data.',
+        apiCall: { method: 'POST', endpoint: `${BASE}/api/sap/quality-notifications`, body: { type: 'Q1', matnr: 'CCL-FR4-1.6-CU35', charg: 'CCL-20240718', defect_code: 'PLATING_THIN', description: 'Cu thickness 27.9-28.5µm vs 35µm spec' }, display: 'POST /api/sap/quality-notifications' },
+        outcome: 'ok', outcomeText: 'Quality notification created in SAP QM'
+      },
+      {
+        dir: 'MES→SAP', module: 'SAP QM',
+        title: 'Post usage decision: REJECT lot',
+        desc: 'MES posts the usage decision to SAP QM to formally reject the lot and block stock — supplier will be notified for replacement.',
+        apiCall: { method: 'PUT', endpoint: `${BASE}/api/sap/quality-notifications/QN-2024-78901/usage-decision`, body: { decision_code: 'A3', decision_text: 'Rejected — Cu thickness below IPC spec', stock_action: 'BLOCK' }, display: 'PUT /api/sap/quality-notifications/QN-2024-78901/usage-decision' },
+        outcome: 'fail', outcomeText: 'Lot blocked in SAP — supplier notified for replacement delivery'
+      }
+    ]
+  },
+  {
+    id: 3, icon: '🔧',
+    name: 'CNC Drill Bit Breakage (Andon)',
+    shortDesc: 'Operator Andon alert → SAP PM maintenance order',
+    tags: [['PM','pm'],['Andon','default'],['MES→SAP','default']],
+    steps: [
+      {
+        dir: 'MES', module: 'MES Andon',
+        title: 'Operator presses Andon — DRILL_BREAKAGE',
+        desc: 'CNC Operator Rajesh K. presses Andon at CNC-DRL-03. Issue type: DRILL_BREAKAGE. Machine auto-stops via PLC signal.',
+        outcome: 'warn', outcomeText: 'Andon raised — CNC-DRL-03 halted immediately'
+      },
+      {
+        dir: 'MES', module: 'MES Alerts',
+        title: 'Supervisor receives real-time push alert',
+        desc: 'Line Supervisor Kumar S. receives push notification with machine ID, operator, issue type. Acknowledgment received in 45 seconds.',
+        outcome: 'ok', outcomeText: 'Alert acknowledged in 0:45 by supervisor'
+      },
+      {
+        dir: 'MES', module: 'MES Production',
+        title: 'Line status → STOPPED, downtime timer starts',
+        desc: 'CNC-DRL line status updated RUNNING→STOPPED in MES. OEE downtime clock starts. Operator logs cause code: DRILL_BREAKAGE.',
+        outcome: 'warn', outcomeText: 'CNC-DRL: RUNNING → STOPPED | Downtime clock: 00:00'
+      },
+      {
+        dir: 'MES→SAP', module: 'SAP PM',
+        title: 'Create PM Notification in SAP Plant Maintenance',
+        desc: 'MES automatically creates a SAP PM notification for broken drill bit, specifying equipment, location, and fault description.',
+        apiCall: { method: 'POST', endpoint: `${BASE}/api/sap/pm-notifications`, body: { equnr: 'EQUIP-CNC-DRL-03', qmgrp: 'MECH', qmcod: 'TOOL-BREAKAGE', qmtxt: 'Drill bit 0.3mm broken at hit #1450 (life: 3000 hits). Bit stuck in panel.', priok: '2', tplnr: 'P001-CNC-AREA' }, display: 'POST /api/sap/pm-notifications' },
+        outcome: 'ok', outcomeText: 'PM notification created — maintenance order auto-generated by SAP'
+      },
+      {
+        dir: 'MES', module: 'MES Maintenance',
+        title: 'Maintenance technician dispatched',
+        desc: 'Technician Suresh P. assigned from maintenance roster. Tool store issues 10 replacement 0.3mm drill bits. ETA to machine: 20 min.',
+        outcome: 'ok', outcomeText: 'Suresh P. dispatched with parts — ETA 20 min'
+      },
+      {
+        dir: 'MES', module: 'MES Maintenance',
+        title: 'Drill extracted, new bit installed & tested',
+        desc: 'Broken drill extracted from panel. New 0.3mm bit installed. Machine drills 10 test holes on sacrificial board — hole-checker PASS.',
+        outcome: 'ok', outcomeText: 'Repair complete — hole checker: PASS'
+      },
+      {
+        dir: 'MES→SAP', module: 'SAP PM',
+        title: 'Close PM notification with repair details',
+        desc: 'MES posts completion to SAP PM: actual repair time 28 mins, technician ID, root cause, corrective action. Downtime cost posted to CO.',
+        apiCall: { method: 'PUT', endpoint: `${BASE}/api/sap/pm-notifications/PM-NOTIF-42891/complete`, body: { actual_time_mins: 28, cause_code: 'TOOL-WEAR', corrective_action: 'Replaced drill bit. Tool life counter reset.', ztechnician: 'SURESH-P' }, display: 'PUT /api/sap/pm-notifications/PM-NOTIF-42891/complete' },
+        outcome: 'ok', outcomeText: 'PM notification closed — 28 min downtime posted to CO'
+      },
+      {
+        dir: 'MES', module: 'MES Production',
+        title: 'CNC-DRL line restarted',
+        desc: 'Supervisor approves restart. CNC-DRL status: STOPPED → RUNNING. Downtime 28 min recorded. OEE impact updated.',
+        outcome: 'ok', outcomeText: 'CNC-DRL: STOPPED → RUNNING | Downtime: 28 min'
+      }
+    ]
+  },
+  {
+    id: 4, icon: '⚗️',
+    name: 'Plating Chemistry Out-of-Spec',
+    shortDesc: 'OPC-UA alarm triggers batch hold & SAP QM notification',
+    tags: [['QM','qm'],['OPC-UA','default'],['Bidirectional','bidi']],
+    steps: [
+      {
+        dir: 'MES', module: 'MES OPC-UA',
+        title: 'Bath temperature OOS alarm from plating line',
+        desc: 'OPC-UA gateway reads plating bath temperature: 62°C. Specification: 45–50°C. Alarm PLATE_TEMP_OOS fires automatically.',
+        outcome: 'fail', outcomeText: 'PLATE_TEMP_OOS — Temp: 62°C vs 45–50°C spec'
+      },
+      {
+        dir: 'MES', module: 'MES Production',
+        title: 'Automatic batch hold — 50 panels frozen',
+        desc: 'MES automatically places Batch PLATE-2024-0718-A on quality hold. No further processing allowed. 50 panels frozen in queue.',
+        outcome: 'warn', outcomeText: 'PLATE-2024-0718-A → HOLD (50 panels affected)'
+      },
+      {
+        dir: 'MES→SAP', module: 'SAP QM',
+        title: 'Restrict batch in SAP batch management',
+        desc: 'MES posts to SAP QM batch classification to set the batch as Restricted (quality hold), preventing SAP from allocating it to any order.',
+        apiCall: { method: 'POST', endpoint: `${BASE}/api/sap/batch-management/hold`, body: { batch: 'PLATE-2024-0718-A', matnr: 'PCB-2L-FR4-100X80', reason: 'PLATE_TEMP_OOS', temp_actual: 62, temp_spec: '45-50' }, display: 'POST /api/sap/batch-management/hold' },
+        outcome: 'ok', outcomeText: 'Batch restricted in SAP — no further order allocations'
+      },
+      {
+        dir: 'MES→SAP', module: 'SAP QM',
+        title: 'Create QM notification for OOS chemistry event',
+        desc: 'MES creates a SAP QM type Q2 internal notification documenting the out-of-spec chemistry event for the process engineer.',
+        apiCall: { method: 'POST', endpoint: `${BASE}/api/sap/quality-notifications`, body: { type: 'Q2', matnr: 'PCB-2L-FR4-100X80', qmtxt: 'Plating bath OOS: 62°C vs 45-50°C spec. 50 panels on hold.', defect_code: 'PLATE_TEMP_OOS', arbpl: 'SF-FINISH' }, display: 'POST /api/sap/quality-notifications' },
+        outcome: 'ok', outcomeText: 'QM notification created in SAP QM'
+      },
+      {
+        dir: 'SAP→MES', module: 'SAP QM',
+        title: 'SAP QM pushes corrective action to MES',
+        desc: 'Process engineer updates the SAP QM notification with corrective action steps. SAP pushes them back to MES for shop floor display.',
+        apiCall: { method: 'GET', endpoint: `${BASE}/api/sap/simulate/corrective-action/QN-DYNAMIC`, display: 'SAP PUSH → /mes-webhook/corrective-action' },
+        outcome: 'ok', outcomeText: 'Corrective action received: Adjust to 45–50°C + replenish chemistry'
+      },
+      {
+        dir: 'MES', module: 'MES QC',
+        title: 'Chemistry corrected — 3 consecutive readings in spec',
+        desc: 'Process engineer cools bath, replenishes chemistry. Three readings: 47°C, 48°C, 47.5°C — all in spec. MES logs each measurement.',
+        outcome: 'ok', outcomeText: 'Bath: 48°C ✓ | 3 consecutive readings confirmed in spec'
+      },
+      {
+        dir: 'MES→SAP', module: 'SAP QM',
+        title: 'Release batch in SAP batch management',
+        desc: 'MES releases the batch from quality hold in SAP after chemistry is confirmed within specification.',
+        apiCall: { method: 'PUT', endpoint: `${BASE}/api/sap/batch-management/PLATE-2024-0718-A/release`, body: { temp_corrected: 48, confirmed_by: 'Process Engineer', measurements: [47, 48, 47.5] }, display: 'PUT /api/sap/batch-management/PLATE-2024-0718-A/release' },
+        outcome: 'ok', outcomeText: 'Batch released — 50 panels cleared to proceed'
+      },
+      {
+        dir: 'MES→SAP', module: 'SAP QM',
+        title: 'Close QM notification with resolution',
+        desc: 'MES closes the SAP QM notification with root cause (thermostat malfunction) and corrective actions completed.',
+        apiCall: { method: 'PUT', endpoint: `${BASE}/api/sap/quality-notifications/QN-2024-78935/complete`, body: { root_cause: 'Heater thermostat malfunction', action_taken: 'Thermostat replaced, chemistry replenished', downtime_min: 95 }, display: 'PUT /api/sap/quality-notifications/QN-2024-78935/complete' },
+        outcome: 'ok', outcomeText: 'QN closed — 95 min downtime recorded'
+      }
+    ]
+  },
+  {
+    id: 5, icon: '📉',
+    name: 'OEE Drop Investigation',
+    shortDesc: 'OEE falls below 65% — costs posted to SAP Controlling',
+    tags: [['CO','co'],['OEE','default'],['MES→SAP','default']],
+    steps: [
+      {
+        dir: 'MES', module: 'MES OEE',
+        title: 'OEE calculated at 58% — threshold breached',
+        desc: 'End-of-hour OEE: Availability 72% × Performance 88% × Quality 91% = 58%. Below 65% threshold → alert fires.',
+        outcome: 'fail', outcomeText: 'OEE: 58% < 65% threshold | Alert fired to supervisor'
+      },
+      {
+        dir: 'MES', module: 'MES Analytics',
+        title: 'Downtime breakdown analysis',
+        desc: 'MES root cause: Drill breakage (28 min) + chemistry OOS (95 min) + unplanned changeover (15 min) = 138 min downtime in 8-hr shift.',
+        outcome: 'warn', outcomeText: '138 min downtime (28.75% of shift) — 3 root causes identified'
+      },
+      {
+        dir: 'MES→SAP', module: 'SAP PP',
+        title: 'Fetch planned quantities & standard times from SAP',
+        desc: 'MES requests SAP PP for planned quantities and standard times to calculate planned vs. actual production variance.',
+        apiCall: { method: 'GET', endpoint: `${BASE}/api/sap/production-orders/PO-2024-001847`, display: 'GET /api/sap/production-orders/PO-2024-001847' },
+        outcome: 'ok', outcomeText: 'Planned: 500 EA in 30 hrs standard time'
+      },
+      {
+        dir: 'MES→SAP', module: 'SAP CO',
+        title: 'Fetch standard activity rates from SAP Controlling',
+        desc: 'MES fetches standard cost rates from SAP CO to calculate the financial impact of the downtime on the cost center.',
+        apiCall: { method: 'GET', endpoint: `${BASE}/api/sap/cost-centers/rates`, display: 'GET /api/sap/cost-centers/rates' },
+        outcome: 'ok', outcomeText: 'Rates: Labor ₹450/hr, Maintenance ₹650/hr, Downtime ₹9.70/min'
+      },
+      {
+        dir: 'MES', module: 'MES Analytics',
+        title: 'Calculate downtime cost variance',
+        desc: 'Downtime cost: 138 min × ₹9.70 = ₹1,338. Plus maintenance labor: 28 min × (₹650/60) = ₹303. Total unplanned cost: ₹1,641.',
+        outcome: 'warn', outcomeText: 'Unplanned downtime cost this shift: ₹1,641'
+      },
+      {
+        dir: 'MES→SAP', module: 'SAP CO',
+        title: 'Post actual downtime costs to SAP Controlling',
+        desc: 'MES posts an activity confirmation to SAP CO to capture the true cost of downtime against cost center CC-PROD-001.',
+        apiCall: { method: 'POST', endpoint: `${BASE}/api/sap/cost-centers/activity-confirmation`, body: { kostl: 'CC-PROD-001', lstar: 'DOWNTIME-UNPLAN', quantity: 138, unit: 'MIN', value: 1338, aufnr: 'PO-2024-001847', text: 'OEE drop: drill breakage + chemistry OOS' }, display: 'POST /api/sap/cost-centers/activity-confirmation' },
+        outcome: 'ok', outcomeText: 'Activity confirmation posted — ₹1,338 to CC-PROD-001'
+      }
+    ]
+  },
+  {
+    id: 6, icon: '❌',
+    name: 'BBT Fail → Board Scrap',
+    shortDesc: 'BBT isolation failure leads to SAP scrap posting (MIGO 551)',
+    tags: [['QM','qm'],['MM','mm'],['Scrap','default']],
+    steps: [
+      {
+        dir: 'MES', module: 'MES Production',
+        title: 'BBT machine reports FAIL — batch BB-2024-156',
+        desc: 'Flying probe BBT machine tests batch BB-2024-156 (10 panels). Result: 5 panels fail isolation at node 34. Measured 12MΩ vs 50MΩ minimum.',
+        outcome: 'fail', outcomeText: '5/10 panels FAILED — 12MΩ vs 50MΩ minimum (IPC-6012)'
+      },
+      {
+        dir: 'MES', module: 'MES Issues',
+        title: 'CRITICAL issue raised — PCB_ISOLATION_FAIL',
+        desc: 'MES auto-raises issue #I-2024-0456 (CRITICAL severity, blocking). Assigned to QC Lead Anand M. 5 failed panels quarantined.',
+        outcome: 'fail', outcomeText: 'Issue #I-2024-0456 raised — 5 panels quarantined'
+      },
+      {
+        dir: 'MES', module: 'MES QC',
+        title: 'Engineering review — scrap decision',
+        desc: 'QC Lead and Process Engineer review cross-sections. Root cause: layer misregistration causing shorts at node 34. Rework: not feasible. Decision: SCRAP.',
+        outcome: 'fail', outcomeText: 'Decision: SCRAP 5 panels — rework not feasible'
+      },
+      {
+        dir: 'MES→SAP', module: 'SAP MM',
+        title: 'Post MIGO 551 — Scrap goods movement',
+        desc: 'MES posts to SAP MM to issue the 5 scrapped boards via movement type 551 (scrapping from plant stock to scrap cost center).',
+        apiCall: { method: 'POST', endpoint: `${BASE}/api/sap/goods-movements`, body: { bwart: '551', matnr: 'PCB-2L-FR4-100X80', charg: 'BB-2024-156', menge: 5, meins: 'EA', kostl: 'CC-SCRAP-001', lgort: 'SCRAP-YARD', sgtxt: 'PCB isolation failure — batch BB-2024-156' }, display: 'POST /api/sap/goods-movements (MIGO mvt 551)' },
+        outcome: 'ok', outcomeText: 'Material document posted — 5 EA scrapped to CC-SCRAP-001'
+      },
+      {
+        dir: 'MES→SAP', module: 'SAP QM',
+        title: 'Create QM notification for failed batch',
+        desc: 'MES creates a formal SAP QM notification (type Q2) documenting the BBT failure, root cause, and scrap decision for traceability.',
+        apiCall: { method: 'POST', endpoint: `${BASE}/api/sap/quality-notifications`, body: { type: 'Q2', matnr: 'PCB-2L-FR4-100X80', charg: 'BB-2024-156', defect_code: 'PCB_ISOLATION_FAIL', defect_desc: 'Layer misregistration at node 34. 5/10 panels scrapped.' }, display: 'POST /api/sap/quality-notifications' },
+        outcome: 'ok', outcomeText: 'QM notification created in SAP QM'
+      },
+      {
+        dir: 'MES→SAP', module: 'SAP QM',
+        title: 'Post usage decision: SCRAPPED',
+        desc: 'MES posts the final usage decision to SAP QM formally marking the affected batch as scrapped and closing the inspection lot.',
+        apiCall: { method: 'PUT', endpoint: `${BASE}/api/sap/quality-notifications/QN-DYNAMIC-BBT/usage-decision`, body: { decision_code: 'A5', decision_text: 'Scrapped — layer misregistration, isolation failure', scrap_qty: 5 }, display: 'PUT /api/sap/quality-notifications/{qnnum}/usage-decision' },
+        outcome: 'fail', outcomeText: 'QN closed as SCRAPPED | Scrap cost: ₹24,250 (5 × ₹4,850)'
+      },
+      {
+        dir: 'MES', module: 'MES Production',
+        title: 'WO yield updated, scrap recorded',
+        desc: 'Work order WO-2024-001847 yield: 495 good, 5 scrapped. Scrap rate: 1.0%. Remaining 495 panels continue through routing.',
+        outcome: 'warn', outcomeText: 'WO yield: 495/500 (99.0%) | Scrap: 5 panels recorded'
+      }
+    ]
+  },
+  {
+    id: 7, icon: '🔄',
+    name: 'Shift Handover',
+    shortDesc: 'Morning shift posts partial production & handover to afternoon',
+    tags: [['PP','pp'],['Handover','default'],['Bidirectional','bidi']],
+    steps: [
+      {
+        dir: 'MES', module: 'MES Shifts',
+        title: 'End of morning shift — handover initiated',
+        desc: 'Morning supervisor Kumar S. initiates shift handover at 14:00. MES auto-compiles open WOs, pending inspections, active issues, downtime log.',
+        outcome: 'ok', outcomeText: 'Handover initiated — 3 open WOs, 1 pending inspection, 0 active issues'
+      },
+      {
+        dir: 'MES', module: 'MES Production',
+        title: 'Compile morning shift production summary',
+        desc: 'MES compiles: WO-2024-001847: 320/500 panels at CNC-DRL. 138 min downtime. OEE: 58%. Quality: 99% (5 scrapped).',
+        outcome: 'warn', outcomeText: '320 panels done | OEE 58% | 138 min downtime | 5 scrapped'
+      },
+      {
+        dir: 'MES→SAP', module: 'SAP PP',
+        title: 'Post partial production confirmation to SAP',
+        desc: 'MES posts the morning shift output (320 panels, 315 yield, 5 scrap) as a partial confirmation to SAP PP — updates WO remaining quantity.',
+        apiCall: { method: 'POST', endpoint: `${BASE}/api/sap/production-orders/PO-2024-001847/partial-confirmation`, body: { qty: 320, unit: 'EA', shift: 'MORNING', actual_hrs: 8, scrap_qty: 5, yield_qty: 315 }, display: 'POST /api/sap/production-orders/PO-2024-001847/partial-confirmation' },
+        outcome: 'ok', outcomeText: 'Partial confirmation posted — remaining: 180 panels'
+      },
+      {
+        dir: 'SAP→MES', module: 'SAP PP',
+        title: 'SAP returns updated order status & schedule',
+        desc: 'SAP PP returns the updated production order with remaining quantities, new completion estimate, and capacity alerts for afternoon shift.',
+        apiCall: { method: 'GET', endpoint: `${BASE}/api/sap/simulate/production-order-release/PO-2024-001847`, display: 'SAP RESPONSE → updated production order' },
+        outcome: 'ok', outcomeText: 'PO updated — remaining: 180 panels | New target: 18-Jul 22:00'
+      },
+      {
+        dir: 'MES', module: 'MES Shifts',
+        title: 'Shift handover document created',
+        desc: 'MES creates shift handover: morning summary, open items list, machine status (CNC-DRL: RUNNING, SF-FINISH: RUNNING), pending actions.',
+        outcome: 'ok', outcomeText: 'Handover document created and sent to afternoon supervisor'
+      },
+      {
+        dir: 'MES', module: 'MES Shifts',
+        title: 'Afternoon shift acknowledges handover',
+        desc: 'Afternoon supervisor Priya M. reviews and acknowledges handover on MES tablet. Reviews 180 remaining panels, pending BBT inspection.',
+        outcome: 'ok', outcomeText: 'Handover acknowledged — afternoon shift now active'
+      },
+      {
+        dir: 'MES→SAP', module: 'SAP PP',
+        title: 'Fetch all open orders for afternoon shift planning',
+        desc: 'MES fetches all open production orders from SAP PP for afternoon shift capacity planning and scheduling.',
+        apiCall: { method: 'GET', endpoint: `${BASE}/api/sap/production-orders`, display: 'GET /api/sap/production-orders' },
+        outcome: 'ok', outcomeText: '3 orders loaded for afternoon shift — capacity planned'
+      }
+    ]
+  },
+  {
+    id: 8, icon: '🚨',
+    name: 'Plating Rectifier Emergency',
+    shortDesc: 'Rectifier overheat → emergency SAP PM order → spare parts issued',
+    tags: [['PM','pm'],['MM','mm'],['Emergency','default']],
+    steps: [
+      {
+        dir: 'MES', module: 'MES OPC-UA',
+        title: 'CRITICAL alarm: Rectifier overheat (185°C)',
+        desc: 'OPC-UA gateway receives CRITICAL alarm from plating line rectifier. Temperature: 185°C vs 95°C maximum. PLATE_RECTIFIER_OVERHEAT fires.',
+        outcome: 'fail', outcomeText: 'CRITICAL: Rectifier 185°C — emergency shutdown triggered'
+      },
+      {
+        dir: 'MES', module: 'MES Production',
+        title: 'Emergency stop — SF-FINISH plating line halted',
+        desc: 'MES issues emergency stop command to SF-FINISH plating line. All 24 in-progress panels paused. Alarm broadcast to all supervisors.',
+        outcome: 'fail', outcomeText: 'SF-FINISH: EMERGENCY STOP | 24 panels in plating bath paused'
+      },
+      {
+        dir: 'MES→SAP', module: 'SAP PM',
+        title: 'Create emergency PM order in SAP (PM04)',
+        desc: 'MES auto-creates a SAP PM emergency order (type PM04, priority Very High) for rectifier failure with equipment and fault details.',
+        apiCall: { method: 'POST', endpoint: `${BASE}/api/sap/pm-orders/emergency`, body: { equnr: 'EQUIP-RECTIFIER-SF-01', auart: 'PM04', priok: '1', qmtxt: 'CRITICAL: Rectifier overheat 185°C — emergency replacement required', work_center: 'MAINT-GEN', tplnr: 'P001-PLATING-AREA' }, display: 'POST /api/sap/pm-orders/emergency' },
+        outcome: 'ok', outcomeText: 'Emergency PM order created — spare parts list auto-generated from BOM'
+      },
+      {
+        dir: 'SAP→MES', module: 'SAP PM',
+        title: 'SAP returns PM order with spare parts list',
+        desc: 'SAP PM returns the emergency order confirmation with auto-generated spare parts list from the rectifier equipment BOM.',
+        outcome: 'ok', outcomeText: 'Parts: Thyristor Module ×2, Main Fuse 63A ×4, Coolant 1L'
+      },
+      {
+        dir: 'MES→SAP', module: 'SAP PM',
+        title: 'Confirm spare parts availability in store',
+        desc: 'MES checks SAP for spare parts stock availability in MAINT-STORE before dispatching technician.',
+        apiCall: { method: 'GET', endpoint: `${BASE}/api/sap/pm-orders/PM-EMER-78231/spare-parts`, display: 'GET /api/sap/pm-orders/PM-EMER-78231/spare-parts' },
+        outcome: 'ok', outcomeText: 'All parts confirmed in MAINT-STORE — thyristor stock: 5 EA'
+      },
+      {
+        dir: 'MES', module: 'MES Maintenance',
+        title: 'Senior technician dispatched with parts',
+        desc: 'Senior technician Vikram R. assigned. Parts issued from MAINT-STORE. Safety electrical permit issued for high-voltage maintenance.',
+        outcome: 'ok', outcomeText: 'Vikram R. dispatched with all parts — ETA 15 min'
+      },
+      {
+        dir: 'MES→SAP', module: 'SAP MM',
+        title: 'Issue spare parts from store to PM order (MIGO 261)',
+        desc: 'MES posts goods movement 261 to SAP MM — issuing spare parts from MAINT-STORE to the emergency PM order for cost tracking.',
+        apiCall: { method: 'POST', endpoint: `${BASE}/api/sap/goods-movements`, body: { bwart: '261', aufnr: 'PM-EMER-78231', items: [{ matnr: 'RECT-THYRISTOR-100A', menge: 2 }, { matnr: 'RECT-FUSE-63A', menge: 4 }], lgort: 'MAINT-STORE' }, display: 'POST /api/sap/goods-movements (MIGO mvt 261)' },
+        outcome: 'ok', outcomeText: 'Parts issued — material document posted to PM order'
+      },
+      {
+        dir: 'MES', module: 'MES Maintenance',
+        title: 'Repair completed — rectifier replaced & tested',
+        desc: 'Thyristor modules and fuses replaced. System cooled and tested: rectifier temp stable at 78°C. Plating bath chemistry re-verified.',
+        outcome: 'ok', outcomeText: 'Repair done — rectifier: 78°C ✓ | Downtime: 2hr 15min'
+      },
+      {
+        dir: 'MES→SAP', module: 'SAP PM',
+        title: 'Post technical completion & labor costs to SAP',
+        desc: 'MES closes the PM order in SAP: actual labor 2.5 hrs, technician confirmed, all costs posted. Order status: TECO (Technically Complete).',
+        apiCall: { method: 'POST', endpoint: `${BASE}/api/sap/pm-orders/PM-EMER-78231/completion`, body: { labor_hours: 2.5, technician: 'VIKRAM-R', completion_note: 'Thyristor + fuses replaced. Test run OK at 78°C.', total_downtime_min: 135 }, display: 'POST /api/sap/pm-orders/PM-EMER-78231/completion' },
+        outcome: 'ok', outcomeText: 'PM order TECO — 2.5 hrs labor | Repair cost: ₹18,500'
+      },
+      {
+        dir: 'MES', module: 'MES Production',
+        title: 'SF-FINISH plating line restarted',
+        desc: 'Plating line restarted after safety check. 24 in-bath panels verified — chemistry stable. Production resumes. 135 min downtime recorded in OEE.',
+        outcome: 'ok', outcomeText: 'SF-FINISH: EMERGENCY STOP → RUNNING | Total downtime: 2hr 15min'
+      }
+    ]
+  }
+];
+
+// ─────────────────────────────────────────────────────────────────────────────
+// STATE
+// ─────────────────────────────────────────────────────────────────────────────
+
+let activeScenarioId = null;
+let isRunning        = false;
+let runCounts        = {};
+let sessionRuns      = 0;
+let sessionSapCalls  = 0;
+let sessionSteps     = 0;
+let lastCallLogId    = 0;
+let serverOnline     = false;
+let pollTimer        = null;
+
+// ─────────────────────────────────────────────────────────────────────────────
+// SERVER CHECK
+// ─────────────────────────────────────────────────────────────────────────────
+
+async function checkServer() {
+  try {
+    const r = await fetch(`${BASE}/api/call-log`, { signal: AbortSignal.timeout(2000) });
+    if (r.ok) {
+      serverOnline = true;
+      document.getElementById('statusDot').className  = 'status-dot online';
+      document.getElementById('statusText').textContent = 'SAP Mock Server — Online';
+    }
+  } catch {
+    serverOnline = false;
+    document.getElementById('statusDot').className  = 'status-dot offline';
+    document.getElementById('statusText').textContent = 'SAP Mock Server — Offline (run: npm start)';
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// SIDEBAR
+// ─────────────────────────────────────────────────────────────────────────────
+
+function buildSidebar() {
+  const sb = document.getElementById('sidebar');
+  SCENARIOS.forEach(sc => {
+    const item = document.createElement('div');
+    item.className = 'scenario-item';
+    item.id = `sc-item-${sc.id}`;
+    item.onclick = () => selectScenario(sc.id);
+    item.innerHTML = `
+      <div class="scenario-icon">${sc.icon}</div>
+      <div class="scenario-meta">
+        <div class="scenario-name">${sc.name}</div>
+        <div class="scenario-desc">${sc.shortDesc}</div>
+      </div>
+      <div class="scenario-badge" id="sc-badge-${sc.id}">0</div>
+    `;
+    sb.appendChild(item);
+  });
+}
+
+function updateSidebarBadge(id) {
+  const el = document.getElementById(`sc-badge-${id}`);
+  if (!el) return;
+  const n = runCounts[id] || 0;
+  el.textContent = n;
+  el.className   = n > 0 ? 'scenario-badge has-runs' : 'scenario-badge';
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// SCENARIO SELECTION
+// ─────────────────────────────────────────────────────────────────────────────
+
+function selectScenario(id) {
+  if (isRunning) return;
+  document.querySelectorAll('.scenario-item').forEach(el => el.classList.remove('active'));
+  document.getElementById(`sc-item-${id}`)?.classList.add('active');
+  activeScenarioId = id;
+  renderScenario(id);
+}
+
+function tagClass(t) {
+  const m = { PP:'pp', QM:'qm', PM:'pm', MM:'mm', CO:'co', Bidirectional:'bidi' };
+  return 'tag-' + (m[t] || 'default');
+}
+
+function renderScenario(id) {
+  const sc = SCENARIOS.find(s => s.id === id);
+  if (!sc) return;
+
+  const tags = sc.tags.map(([label]) =>
+    `<span class="tag ${tagClass(label)}">${label}</span>`
+  ).join('');
+
+  const stepsHtml = sc.steps.map((step, idx) => {
+    const dirClass  = step.dir === 'MES→SAP' ? 'dir-mes-sap' : step.dir === 'SAP→MES' ? 'dir-sap-mes' : 'dir-mes';
+    const apiHtml   = step.apiCall ? buildApiBlock(step, idx) : '';
+    const dotNum    = idx + 1;
+    return `
+      <div class="step-wrap pending" id="step-${id}-${idx}">
+        <div class="step-spine">
+          <div class="spine-dot">${dotNum}</div>
+          <div class="spine-line"></div>
+        </div>
+        <div class="step-card" style="margin-left:8px">
+          <div class="step-card-top">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px">
+                <span class="dir-badge ${dirClass}">${step.dir}</span>
+                <span style="font-size:11px;color:var(--text-4);font-weight:500">${step.module}</span>
+              </div>
+              <div class="step-title">${step.title}</div>
+              <div class="step-desc">${step.desc}</div>
+            </div>
+          </div>
+          ${apiHtml}
+          <div class="calling-sap hidden" id="calling-${id}-${idx}">
+            ⚡ Calling SAP mock server…
+            <div class="calling-dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="sap-response" id="sap-resp-${id}-${idx}">
+            <div class="sap-response-header">
+              <span>SAP Response</span>
+              <span class="sap-latency" id="sap-lat-${id}-${idx}"></span>
+            </div>
+            <div class="sap-response-body" id="sap-body-${id}-${idx}"></div>
+          </div>
+          <div class="outcome-bar" id="outcome-${id}-${idx}"></div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('mainContent').innerHTML = `
+    <div class="scenario-header">
+      <div class="scenario-header-icon">${sc.icon}</div>
+      <div class="scenario-header-info">
+        <h1>${sc.name}</h1>
+        <p>${sc.shortDesc}</p>
+        <div class="scenario-tags">${tags}</div>
+      </div>
+      <button class="run-btn" id="runBtn" onclick="runScenario(${id})">
+        ▶ Run Scenario
+      </button>
+    </div>
+    <div class="timeline" id="timeline">${stepsHtml}</div>
+    <div class="summary-panel" id="summaryPanel"></div>
+  `;
+}
+
+function buildApiBlock(step, idx) {
+  const sc = SCENARIOS.find(s => s.id === activeScenarioId);
+  const bodyStr = step.apiCall.body ? JSON.stringify(step.apiCall.body, null, 2) : null;
+  const methodClass = `method-${step.apiCall.method}`;
+  const id = sc.id;
+  return `
+    <div class="api-call-block" id="api-block-${id}-${idx}">
+      <div class="api-call-header" onclick="toggleApi('api-body-${id}-${idx}', 'api-toggle-${id}-${idx}')">
+        <span class="http-method ${methodClass}">${step.apiCall.method}</span>
+        <span class="api-endpoint">${step.apiCall.display || step.apiCall.endpoint}</span>
+        <span class="api-toggle" id="api-toggle-${id}-${idx}">▼ show body</span>
+      </div>
+      ${bodyStr ? `<pre class="api-body" id="api-body-${id}-${idx}">${bodyStr}</pre>` : ''}
+    </div>
+  `;
+}
+
+function toggleApi(bodyId, toggleId) {
+  const body   = document.getElementById(bodyId);
+  const toggle = document.getElementById(toggleId);
+  if (!body) return;
+  const open = body.classList.toggle('expanded');
+  if (toggle) toggle.textContent = open ? '▲ hide body' : '▼ show body';
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// RUN SCENARIO
+// ─────────────────────────────────────────────────────────────────────────────
+
+async function runScenario(id) {
+  if (isRunning) return;
+  const sc = SCENARIOS.find(s => s.id === id);
+  if (!sc) return;
+
+  isRunning = true;
+  await checkServer();
+
+  const btn = document.getElementById('runBtn');
+  btn.disabled  = true;
+  btn.className = 'run-btn running';
+  btn.innerHTML = '⏳ Running…';
+
+  // Reset all steps
+  sc.steps.forEach((_, idx) => {
+    const wrap = document.getElementById(`step-${id}-${idx}`);
+    if (wrap) { wrap.className = 'step-wrap pending'; wrap.style.opacity = '0'; wrap.style.transform = 'translateY(16px)'; }
+    const resp = document.getElementById(`sap-resp-${id}-${idx}`);
+    if (resp) resp.className = 'sap-response';
+    const out  = document.getElementById(`outcome-${id}-${idx}`);
+    if (out) out.className = 'outcome-bar';
+    const call = document.getElementById(`calling-${id}-${idx}`);
+    if (call) call.className = 'calling-sap hidden';
+  });
+  document.getElementById('summaryPanel').className = 'summary-panel';
+
+  const bar  = document.getElementById('progressBar');
+  bar.style.width = '0%';
+
+  let sapCallsThisRun = 0;
+
+  for (let idx = 0; idx < sc.steps.length; idx++) {
+    const step = sc.steps[idx];
+    const wrap = document.getElementById(`step-${id}-${idx}`);
+
+    // Show step
+    await delay(400);
+    wrap.style.opacity = '1';
+    wrap.style.transform = 'translateY(0)';
+    wrap.className = 'step-wrap running';
+
+    // Update progress
+    bar.style.width = `${Math.round(((idx + 0.5) / sc.steps.length) * 100)}%`;
+
+    // Scroll into view
+    wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+    // If has API call — show calling indicator and make real call
+    if (step.apiCall) {
+      const callingEl = document.getElementById(`calling-${id}-${idx}`);
+      callingEl.className = 'calling-sap';
+
+      await delay(600);
+
+      const t0 = Date.now();
+      let respData = null;
+      try {
+        if (serverOnline) {
+          const opts = { method: step.apiCall.method };
+          if (step.apiCall.body && (step.apiCall.method === 'POST' || step.apiCall.method === 'PUT')) {
+            opts.headers = { 'Content-Type': 'application/json' };
+            opts.body    = JSON.stringify(step.apiCall.body);
+          }
+          const r = await fetch(step.apiCall.endpoint, { ...opts, signal: AbortSignal.timeout(5000) });
+          respData = await r.json();
+        } else {
+          await delay(400);
+          respData = { _offline: true, message: 'Server offline — start with: npm start in scenario-runner/' };
+        }
+      } catch (e) {
+        respData = { error: e.message };
+      }
+      const latency = Date.now() - t0;
+
+      callingEl.className = 'calling-sap hidden';
+
+      // Show response
+      const respEl  = document.getElementById(`sap-resp-${id}-${idx}`);
+      const bodyEl  = document.getElementById(`sap-body-${id}-${idx}`);
+      const latEl   = document.getElementById(`sap-lat-${id}-${idx}`);
+      bodyEl.textContent = JSON.stringify(respData, null, 2);
+      latEl.textContent  = `${latency}ms`;
+      respEl.className   = 'sap-response visible';
+
+      sapCallsThisRun++;
+      sessionSapCalls++;
+      updateStats();
+    } else {
+      await delay(900);
+    }
+
+    // Show outcome
+    const outcomeEl = document.getElementById(`outcome-${id}-${idx}`);
+    const outcomeMap = { ok: ['✅', 'outcome-ok'], warn: ['⚠️', 'outcome-warn'], fail: ['❌', 'outcome-fail'] };
+    const [icon, cls] = outcomeMap[step.outcome] || ['✅', 'outcome-ok'];
+    outcomeEl.className = `outcome-bar ${cls} visible`;
+    outcomeEl.innerHTML = `<span class="outcome-icon">${icon}</span> ${step.outcomeText}`;
+
+    // Final step state
+    const stateMap = { ok: 'done-ok', warn: 'done-warn', fail: 'done-fail' };
+    wrap.className = `step-wrap visible ${stateMap[step.outcome] || 'done-ok'}`;
+
+    sessionSteps++;
+    updateStats();
+    bar.style.width = `${Math.round(((idx + 1) / sc.steps.length) * 100)}%`;
+
+    await delay(200);
+  }
+
+  // Update run count
+  runCounts[id] = (runCounts[id] || 0) + 1;
+  sessionRuns++;
+  updateSidebarBadge(id);
+  updateStats();
+
+  // Show summary
+  const successCount = sc.steps.filter(s => s.outcome === 'ok').length;
+  const warnCount    = sc.steps.filter(s => s.outcome === 'warn').length;
+  const failCount    = sc.steps.filter(s => s.outcome === 'fail').length;
+  const mesInternal  = sc.steps.filter(s => s.dir === 'MES').length;
+  const mesOutbound  = sc.steps.filter(s => s.dir === 'MES→SAP').length;
+  const sapInbound   = sc.steps.filter(s => s.dir === 'SAP→MES').length;
+
+  const summaryEl = document.getElementById('summaryPanel');
+  summaryEl.innerHTML = `
+    <div class="summary-title">✅ Scenario Complete — Run #${runCounts[id]}</div>
+    <div class="summary-grid">
+      <div class="summary-stat">
+        <div class="summary-stat-num" style="color:var(--text-2)">${sc.steps.length}</div>
+        <div class="summary-stat-lbl">Total Steps</div>
+      </div>
+      <div class="summary-stat">
+        <div class="summary-stat-num" style="color:var(--blue)">${sapCallsThisRun}</div>
+        <div class="summary-stat-lbl">SAP Calls Made</div>
+      </div>
+      <div class="summary-stat">
+        <div class="summary-stat-num" style="color:var(--green)">${successCount}</div>
+        <div class="summary-stat-lbl">Success Steps</div>
+      </div>
+      <div class="summary-stat">
+        <div class="summary-stat-num" style="color:var(--red)">${failCount}</div>
+        <div class="summary-stat-lbl">Fail/Alert Steps</div>
+      </div>
+    </div>
+    <div style="margin-top:12px;font-size:12px;color:var(--text-3);display:flex;gap:24px">
+      <span>⬆️ MES→SAP outbound: <strong style="color:var(--blue)">${mesOutbound}</strong></span>
+      <span>⬇️ SAP→MES inbound: <strong style="color:var(--orange)">${sapInbound}</strong></span>
+      <span>🔵 MES internal: <strong style="color:var(--purple)">${mesInternal}</strong></span>
+    </div>
+    <div style="margin-top:16px">
+      <button class="run-btn" onclick="runScenario(${id})" style="width:100%;justify-content:center">
+        🔁 Run Again
+      </button>
+    </div>
+  `;
+  summaryEl.className = 'summary-panel visible';
+  summaryEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+  bar.style.width = '100%';
+  setTimeout(() => bar.style.width = '0%', 1500);
+
+  isRunning = false;
+
+  // Re-enable button
+  const btn2 = document.getElementById('runBtn');
+  if (btn2) {
+    btn2.disabled  = false;
+    btn2.className = 'run-btn';
+    btn2.innerHTML = '🔁 Run Again';
+    btn2.onclick   = () => runScenario(id);
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// CALL LOG POLLING
+// ─────────────────────────────────────────────────────────────────────────────
+
+async function pollCallLog() {
+  if (!serverOnline) return;
+  try {
+    const r    = await fetch(`${BASE}/api/call-log?since=${lastCallLogId}`, { signal: AbortSignal.timeout(2000) });
+    const data = await r.json();
+    if (data.length > 0) {
+      data.forEach(entry => {
+        lastCallLogId = Math.max(lastCallLogId, entry.id);
+        appendCallLogEntry(entry);
+      });
+    }
+  } catch {}
+}
+
+function appendCallLogEntry(entry) {
+  const body = document.getElementById('callLogBody');
+  const empty = body.querySelector('.cl-empty');
+  if (empty) empty.remove();
+
+  const dirClass  = entry.direction === 'MES→SAP' ? 'cl-mes-sap' : 'cl-sap-mes';
+  const methodCls = { GET: 'cl-get', POST: 'cl-post', PUT: 'cl-put', DELETE: 'cl-del' }[entry.method] || '';
+  const time      = entry.ts.split('T')[1].split('.')[0];
+  const el = document.createElement('div');
+  el.className = 'cl-entry';
+  el.innerHTML = `
+    <span class="cl-id">#${entry.id}</span>
+    <span class="cl-time">${time}</span>
+    <span class="cl-dir ${dirClass}">${entry.direction}</span>
+    <span class="cl-method ${methodCls}">${entry.method}</span>
+    <span class="cl-endpoint">${entry.endpoint}</span>
+    <span class="cl-latency">${entry.latency}ms</span>
+  `;
+  body.appendChild(el);
+  body.scrollTop = body.scrollHeight;
+
+  const badge = document.getElementById('callBadge');
+  badge.textContent = parseInt(badge.textContent || 0) + 1;
+}
+
+async function clearLog() {
+  if (serverOnline) {
+    try { await fetch(`${BASE}/api/call-log`, { method: 'DELETE' }); } catch {}
+  }
+  lastCallLogId = 0;
+  document.getElementById('callLogBody').innerHTML = '<div class="cl-empty">Call log cleared</div>';
+  document.getElementById('callBadge').textContent = '0';
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// UTILITIES
+// ─────────────────────────────────────────────────────────────────────────────
+
+function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+function updateStats() {
+  document.getElementById('statRuns').textContent  = sessionRuns;
+  document.getElementById('statCalls').textContent = sessionSapCalls;
+  document.getElementById('statSteps').textContent = sessionSteps;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// INIT
+// ─────────────────────────────────────────────────────────────────────────────
+
+(async () => {
+  buildSidebar();
+  await checkServer();
+  // Poll call log every 2 seconds
+  setInterval(pollCallLog, 2000);
+  // Re-check server status every 10 seconds
+  setInterval(checkServer, 10000);
+})();
+</script>
+</body>
+</html>

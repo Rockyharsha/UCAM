@@ -1,0 +1,115 @@
+As per the Deloitte’s Business Blueprint document for MM – Organizational Structure and Master Data for SAP S/4HANA (RISE) implementation at Ascent Ciruits Pvt Ltd (An Amber Group Company) We have reviewed the document in detail from a PCB Raw Materials Purchasing perspective. Overall, the proposed organizational structure, master data design, and procurement processes are comprehensive and well aligned with Ascent’s operational and compliance requirements.
+
+ 
+
+Key confirmations and observations from a MM Module –(PCB raw material standpoint) are as follows:
+
+ 
+
+The Purchasing Organization structure (Domestic – 1000 / Import – 2000) is appropriate for handling both local and import procurement of critical PCB materials such as CCL, Copper Foil, Prepreg, Specialty Chemicals, Dry Film, Solder Mask, and Laminates.
+However, introducing separate sub-group classifications for key raw material categories would be more effective. This will enable material-specific reporting (e.g., CCL-wise, Copper Foil–wise, Chemical-wise) for management analysis, reduce manual data consolidation, and significantly improve reporting efficiency and turnaround time.
+ 
+
+The Plant and Storage Location structure will support proper segregation of raw materials, WIP, quarantine, and approved stock, which is essential for moisture-sensitive and shelf-life–controlled PCB materials.
+ 
+
+Purchasing Groups (P01 – Raw Material, P02 – Packaging, P06 – Services, etc.) are correctly defined and support buyer-wise accountability for materials like:
+CCL, Copper Foil, Prepreg – Direct Raw Materials
+Chemicals (Etching, Plating, Cleaning, Micro-etch) – Process Consumables
+Packing materials – Vacuum bags, moisture barrier bags, desiccants
+ 
+
+The Material Master design—including material types (ROH(RM), VERP(Packaging Material), HAWA(Trading Goods)), valuation logic, and price control (Moving Average / Standard)—adequately supports:
+Batch-managed materials such as Prepreg, Chemicals, Solder Mask
+HSN-based classification for import duty and GST compliance
+Quality inspection activation for incoming PCB raw materials
+ 
+
+Activation of Quality Management (QM) at Goods Receipt is critical and correctly proposed for:
+CCL thickness & copper peel strength checks
+Copper Foil surface treatment validation
+Prepreg resin content, gel time, and flow checks
+Chemical concentration and shelf-life verification
+ 
+
+Currency Handling & Issues – SAP MM
+Exchange rates will be derived from SAP standard tables Based on Document Date & Posting Date
+Rate type to be defined - Average Rate (recommended for procurement consistency) and System must allow manual override of exchange rate with proper authorization for exceptional cases.
+Currency Impact on Costing - SAP must capture - Exchange rate differences at GR and IR stages & posting to separate Exchange Gain / Loss GL accounts
+Import Cost & Landed Cost Calculation - Import procurement involves additional costs - Customs duty, Freight, Insurance & Clearing & forwarding charges
+SAP should:
+Allocate these costs via planned and unplanned delivery costs
+Ensure correct currency conversion at posting
+Reflect accurate material landed cost
+Reporting & Management Visibility -
+SAP reports should clearly differentiate
+Domestic vs Import spend
+Currency-wise procurement value
+Exchange gain/loss impact
+Recommended reports
+Currency-wise RM consumption
+Vendor exposure by currency
+Import RM cost trend analysis
+ 
+
+The Business Partner (Vendor Master) framework with BP roles, schema groups (Domestic / Import), and GR-based invoice verification is well suited for managing:
+OEM manufacturers (e.g., laminate and foil manufacturers)
+Authorized distributors and import agents
+Multiple ship-to / bill-to scenarios –Example - If the same supplier is having 2 different branches. Some case one is Corporate Branch and all the transactions will be thru single branch and another case same company but both are different plant and transactions also happen individual branches.
+ 
+
+The inclusion of Source List and Purchase Info Records is especially important for PCB materials to ensure:
+Approved sourcing of critical materials
+Validity-based vendor control
+Pricing consistency for high-value inputs like CCL and Copper Foil
+ 
+
+The Approved Manufacturer Part List (AMPL) is a key control for PCB procurement and will ensure:
+Procurement of only approved CCL brands, Copper Foil manufacturers, and chemical suppliers
+Prevention of unauthorized substitutions
+Full traceability from manufacturer → material → batch → finished PCB
+ 
+
+The Service Master framework supports indirect and service procurement such as:
+Plating line maintenance
+Chemical waste disposal
+Testing and calibration services and other necessary department wise.
+ 
+
+Items currently marked as TBD (Material Groups, Valuation Classes, HSN/SAC codes, Profit Centers, BP Groupings, etc.) will be finalized and shared by the respective Ascent teams (Finance, Quality, and Master Data) during the subsequent realization phase.
+
+ 
+
+From a PCB Raw Materials Purchasing perspective, this Business Blueprint can be considered a solid baseline document for SAP configuration and realization, subject to closure of the pending TBD inputs and validation during detailed design workshops.
+
+ 
+
+Please let us know if any PCB-specific scenarios or material-wise walkthroughs (CCL, Copper Foil, Prepreg, Chemicals) are required from the purchasing team.
+
+ 
+
+Subject: Request for Existing Organizational Structure Details
+
+ 
+
+Hi @mgvijay @Sundaraprabhu ,
+
+ 
+
+We kindly request you to provide the existing list of the organizational structure for your system, including the following details:
+
+ 
+
+Company Code
+Plant
+Storage Location
+Purchasing Organization
+Purchasing Group
+
+
+ 
+
+ 
+
+
+This message (including any attachment(s) hereto) is confidential and is intended solely for the use of the individual or the entity to whom they are addressed. In the event, you are not the intended recipient and have received this message in error or inadvertently, you are hereby notified that retaining, disclosing, reproducing, distributing, printing, or taking any action by relying on the contents of the information is strictly prohibited and you are requested to forthwith delete this message without retaining any copy or part thereof. When addressed to our clients, any opinions or advice contained in this email are subject to the terms and conditions expressed in the governing client engagement letter. Any action or omission in contravention of the foregoing requirement may be construed to be against the applicable laws and may have legal consequences. We do not accept any responsibility and are not liable for any incorrect transmission of this message nor for any losses sustained because of this message.

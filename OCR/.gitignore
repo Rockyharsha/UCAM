@@ -1,0 +1,46 @@
+# Compiled output
+bin/
+target/
+*.class
+*.jar
+dist/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Build artifacts
+*.o
+*.so
+*.dll
+*.exe
+
+# Maven
+pom.xml.tag
+pom.xml.releaseBackup
+
+# Gradle
+.gradle/
+build/
+
+# Tesseract
+tessdata/
+*.traineddata
+
+# Test outputs
+*.log
+test-results/
+
+# Temporary files
+temp/
+tmp/
+.temp/
+
+# IDE specific
+out/
+*.gradle.kts

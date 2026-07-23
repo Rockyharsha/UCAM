@@ -1,0 +1,40 @@
+<component name="libraryTable">
+  <library name="lib">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/iDoc/lib/commons-beanutils-1.9.4.jar!/" />
+      <root url="jar://$PROJECT_DIR$/iDoc/lib/commons-logging-1.3.3.jar!/" />
+      <root url="jar://$PROJECT_DIR$/iDoc/lib/jai-imageio-core-1.4.0.jar!/" />
+      <root url="jar://$PROJECT_DIR$/iDoc/lib/poi-ooxml-5.3.0.jar!/" />
+      <root url="jar://$PROJECT_DIR$/iDoc/lib/jPDFViewer-2022R1.15.jar!/" />
+      <root url="jar://$PROJECT_DIR$/iDoc/lib/jul-to-slf4j-2.0.16.jar!/" />
+      <root url="jar://$PROJECT_DIR$/iDoc/lib/log4j-1.2.17.jar!/" />
+      <root url="jar://$PROJECT_DIR$/iDoc/lib/ghost4j-0.4.5.jar!/" />
+      <root url="jar://$PROJECT_DIR$/iDoc/lib/preflight-3.0.3.jar!/" />
+      <root url="jar://$PROJECT_DIR$/iDoc/lib/junit-4.13.2.jar!/" />
+      <root url="jar://$PROJECT_DIR$/iDoc/lib/tess4j-5.12.0.jar!/" />
+      <root url="jar://$PROJECT_DIR$/iDoc/lib/itext-2.1.7.jar!/" />
+      <root url="jar://$PROJECT_DIR$/iDoc/lib/fontbox-3.0.3.jar!/" />
+      <root url="jar://$PROJECT_DIR$/iDoc/lib/hamcrest-core-1.3.jar!/" />
+      <root url="jar://$PROJECT_DIR$/iDoc/lib/levigo-jbig2-imageio-2.0.jar!/" />
+      <root url="jar://$PROJECT_DIR$/iDoc/lib/icepdf-viewer-6.2.2.jar!/" />
+      <root url="jar://$PROJECT_DIR$/iDoc/lib/jcl-over-slf4j-2.0.16.jar!/" />
+      <root url="jar://$PROJECT_DIR$/iDoc/lib/slf4j-api-2.0.16.jar!/" />
+      <root url="jar://$PROJECT_DIR$/iDoc/lib/log4j-1.2.15.jar!/" />
+      <root url="jar://$PROJECT_DIR$/iDoc/lib/lept4j-1.19.1.jar!/" />
+      <root url="jar://$PROJECT_DIR$/iDoc/lib/icepdf-core-6.2.2.jar!/" />
+      <root url="jar://$PROJECT_DIR$/iDoc/lib/pdfbox-debugger-3.0.3.jar!/" />
+      <root url="jar://$PROJECT_DIR$/iDoc/lib/jbig2-imageio-3.0.4.jar!/" />
+      <root url="jar://$PROJECT_DIR$/iDoc/lib/mysql-connector-java-8.0.23.jar!/" />
+      <root url="jar://$PROJECT_DIR$/iDoc/lib/tika-app-2.9.2.jar!/" />
+      <root url="jar://$PROJECT_DIR$/iDoc/lib/dbConnect.jar!/" />
+      <root url="jar://$PROJECT_DIR$/iDoc/lib/pdfbox-app-3.0.3.jar!/" />
+      <root url="jar://$PROJECT_DIR$/iDoc/lib/commons-io-2.16.1.jar!/" />
+      <root url="jar://$PROJECT_DIR$/iDoc/lib/poi-3.0-FINAL.jar!/" />
+      <root url="jar://$PROJECT_DIR$/iDoc/lib/jna-5.14.0.jar!/" />
+      <root url="jar://$PROJECT_DIR$/iDoc/lib/flatlaf-3.2.jar!/" />
+      <root url="jar://$PROJECT_DIR$/iDoc/lib/jboss-vfs-3.3.2.Final.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

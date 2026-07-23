@@ -1,0 +1,103 @@
+--- Checklist Submitted at 2026-03-10 09:47:32 by Harsha (Intern) ---
+2026-03-10 09:46:31,"Harsha (Intern)","Check for Outline to Cu (Rout - 0.3 to 0.20mm, Score 0.5 to 0.45mm)",PASS
+2026-03-10 09:46:57,"Harsha (Intern)",">4.20mm NPTH drills should be given in rout layer only",PASS
+2026-03-10 09:47:07,"Harsha (Intern)","Predrill only for inner rout (Dia: Router bit size - 0.05mm)",PASS
+2026-03-10 09:47:17,"Harsha (Intern)","Provide rout compensation & Compare Rout layer with outline",PASS
+2026-03-10 09:47:22,"Harsha (Intern)","Copy locating holes from drill layer to rout layer",PASS
+2026-03-10 09:47:25,"Harsha (Intern)","Inner routing clockwise and Outer routing anti-clockwise",PASS
+2026-03-10 09:47:27,"Harsha (Intern)","Ensure route program minimizes spindle up-down movement",PASS
+2026-03-10 09:47:28,"Harsha (Intern)","Outer edge separate tool, inner rout separate tool",PASS
+2026-03-10 09:47:31,"Harsha (Intern)","Small cutout up to 3mm use 1mm router bit only",PASS
+------------------------------------------------------------------
+2026-03-10 12:37:46,Harsha,Intern,Outline & Registration,VERIFIED
+2026-03-10 12:37:49,Harsha,Intern,Outline & Registration,VERIFIED
+2026-03-10 12:37:51,Harsha,Intern,Drill to Rout Guidelines,VERIFIED
+2026-03-10 12:37:52,Harsha,Intern,Routing Direction & Predrills,VERIFIED
+2026-03-10 12:37:53,Harsha,Intern,Tooling & Compensation,VERIFIED
+2026-03-10 12:37:55,Harsha,Intern,Final Sequence Verification,VERIFIED
+2026-03-10 14:36:15,Harsha,Intern,Outline & Registration,VERIFIED
+2026-03-10 14:36:30,Harsha,Intern,Drill to Rout Guidelines,VERIFIED
+2026-03-10 14:36:32,Harsha,Intern,Drill to Rout Guidelines,VERIFIED
+2026-03-10 14:36:33,Harsha,Intern,Routing Direction & Predrills,VERIFIED
+2026-03-10 14:36:34,Harsha,Intern,Tooling & Compensation,VERIFIED
+2026-03-10 14:36:41,Harsha,Intern,Final Sequence Verification,VERIFIED
+--- Checklist Submitted at 2026-03-10 14:38:03 by Operator A (CAM Dept) ---
+2026-03-10 14:37:19,"Operator A (CAM Dept)",">4.20mm NPTH drills should be given in rout layer only",PASS
+2026-03-10 14:37:21,"Operator A (CAM Dept)","Inner routing clockwise and Outer routing anti-clockwise",PASS
+2026-03-10 14:37:33,"Operator A (CAM Dept)","Predrill only for inner rout (Dia: Router bit size - 0.05mm)",PASS
+2026-03-10 14:37:41,"Operator A (CAM Dept)","If the inner cutout is in Round shape, drill need to be added irrespective of size",PASS
+2026-03-10 14:37:42,"Operator A (CAM Dept)","Copy locating holes from drill layer to rout layer",PASS
+2026-03-10 14:37:45,"Operator A (CAM Dept)","Ensure route program minimizes spindle up-down movement",PASS
+2026-03-10 14:37:46,"Operator A (CAM Dept)","Provide rout compensation & Compare Rout layer with outline",PASS
+2026-03-10 14:37:51,"Operator A (CAM Dept)","Pip routing direction not required",PASS
+2026-03-10 14:37:54,"Operator A (CAM Dept)","For WOC programs compensate the program & verify the correctness & also ensure correctness of route program by reloading it into CAM.",PASS
+2026-03-10 14:37:56,"Operator A (CAM Dept)","Outer edge separate tool, inner rout separate tool",PASS
+2026-03-10 14:37:56,"Operator A (CAM Dept)","Small cutout up to 3mm use 1mm router bit only",PASS
+2026-03-10 14:37:57,"Operator A (CAM Dept)","Predrill only at starting point chain routing required ",PASS
+2026-03-10 14:37:58,"Operator A (CAM Dept)","All small box cutout only corner edges holes in drilling dept stage. Merged drill or overlaped drill not required,drill to drill minimum gap 1 mm.",PASS
+2026-03-10 14:38:03,"Operator A (CAM Dept)","All andrew parts should be 1.05 mm x slot routing, going and return same way.",FAIL/SKIPPED
+2026-03-10 14:38:03,"Operator A (CAM Dept)","All step and repeat program we need x and y repeat value compulsory.",FAIL/SKIPPED
+2026-03-10 14:38:03,"Operator A (CAM Dept)","All woc program predrill not required.",FAIL/SKIPPED
+2026-03-10 14:38:03,"Operator A (CAM Dept)","Any single side PCB we need only mirror routing.",FAIL/SKIPPED
+2026-03-10 14:38:03,"Operator A (CAM Dept)","Any type of outer routing must start from rightside top corner.",FAIL/SKIPPED
+2026-03-10 14:38:03,"Operator A (CAM Dept)","Pcb to Pcb gap minimum 2.5 mm required,incase below 2 mm gap mention in programme ex T091.6 gap 1.6 only.",FAIL/SKIPPED
+2026-03-10 14:38:03,"Operator A (CAM Dept)","Program should be in sequence for all flipflop or any program.",FAIL/SKIPPED
+2026-03-10 14:38:03,"Operator A (CAM Dept)","Some customer gives special tolerance ex +/- side then take avg value(verify with mech drawing).",FAIL/SKIPPED
+2026-03-10 14:38:03,"Operator A (CAM Dept)","While predrill making time Each & tool predrill select and copy individually not at one stretch. ",FAIL/SKIPPED
+2026-03-10 14:38:03,"Operator A (CAM Dept)","Woc Outer predrill making time make outer tool separate dia (i.e 2.02) and inner 2.0mm as is to be modifiy and make predrills.",FAIL/SKIPPED
+------------------------------------------------------------------
+2026-03-10 16:44:14,Harsha,Intern,Outline & Registration,VERIFIED
+2026-03-10 16:44:14,Harsha,Intern,Drill to Rout Guidelines,VERIFIED
+2026-03-10 16:44:15,Harsha,Intern,Routing Direction & Predrills,VERIFIED
+2026-03-10 16:44:16,Harsha,Intern,Tooling & Compensation,VERIFIED
+2026-03-10 16:44:17,Harsha,Intern,Final Sequence Verification,VERIFIED
+--- Checklist Submitted at 2026-03-10 16:52:44 by Operator A (CAM Dept) ---
+2026-03-10 16:52:38,"Operator A (CAM Dept)",">4.20mm NPTH drills should be given in rout layer only",PASS
+2026-03-10 16:52:44,"Operator A (CAM Dept)","All andrew parts should be 1.05 mm x slot routing, going and return same way.",FAIL/SKIPPED
+2026-03-10 16:52:44,"Operator A (CAM Dept)","All small box cutout only corner edges holes in drilling dept stage. Merged drill or overlaped drill not required,drill to drill minimum gap 1 mm.",FAIL/SKIPPED
+2026-03-10 16:52:44,"Operator A (CAM Dept)","All step and repeat program we need x and y repeat value compulsory.",FAIL/SKIPPED
+2026-03-10 16:52:44,"Operator A (CAM Dept)","All woc program predrill not required.",FAIL/SKIPPED
+2026-03-10 16:52:44,"Operator A (CAM Dept)","Any single side PCB we need only mirror routing.",FAIL/SKIPPED
+2026-03-10 16:52:44,"Operator A (CAM Dept)","Any type of outer routing must start from rightside top corner.",FAIL/SKIPPED
+2026-03-10 16:52:44,"Operator A (CAM Dept)","Copy locating holes from drill layer to rout layer",FAIL/SKIPPED
+2026-03-10 16:52:44,"Operator A (CAM Dept)","Ensure route program minimizes spindle up-down movement",FAIL/SKIPPED
+2026-03-10 16:52:44,"Operator A (CAM Dept)","For WOC programs compensate the program & verify the correctness & also ensure correctness of route program by reloading it into CAM.",FAIL/SKIPPED
+2026-03-10 16:52:44,"Operator A (CAM Dept)","If the inner cutout is in Round shape, drill need to be added irrespective of size",FAIL/SKIPPED
+2026-03-10 16:52:44,"Operator A (CAM Dept)","Inner routing clockwise and Outer routing anti-clockwise",FAIL/SKIPPED
+2026-03-10 16:52:44,"Operator A (CAM Dept)","Outer edge separate tool, inner rout separate tool",FAIL/SKIPPED
+2026-03-10 16:52:44,"Operator A (CAM Dept)","Pcb to Pcb gap minimum 2.5 mm required,incase below 2 mm gap mention in programme ex T091.6 gap 1.6 only.",FAIL/SKIPPED
+2026-03-10 16:52:44,"Operator A (CAM Dept)","Pip routing direction not required",FAIL/SKIPPED
+2026-03-10 16:52:44,"Operator A (CAM Dept)","Predrill only at starting point chain routing required ",FAIL/SKIPPED
+2026-03-10 16:52:44,"Operator A (CAM Dept)","Predrill only for inner rout (Dia: Router bit size - 0.05mm)",FAIL/SKIPPED
+2026-03-10 16:52:44,"Operator A (CAM Dept)","Program should be in sequence for all flipflop or any program.",FAIL/SKIPPED
+2026-03-10 16:52:44,"Operator A (CAM Dept)","Provide rout compensation & Compare Rout layer with outline",FAIL/SKIPPED
+2026-03-10 16:52:44,"Operator A (CAM Dept)","Small cutout up to 3mm use 1mm router bit only",FAIL/SKIPPED
+2026-03-10 16:52:44,"Operator A (CAM Dept)","Some customer gives special tolerance ex +/- side then take avg value(verify with mech drawing).",FAIL/SKIPPED
+2026-03-10 16:52:44,"Operator A (CAM Dept)","While predrill making time Each & tool predrill select and copy individually not at one stretch. ",FAIL/SKIPPED
+2026-03-10 16:52:44,"Operator A (CAM Dept)","Woc Outer predrill making time make outer tool separate dia (i.e 2.02) and inner 2.0mm as is to be modifiy and make predrills.",FAIL/SKIPPED
+------------------------------------------------------------------
+--- Checklist Submitted at 2026-03-10 16:53:42 by Operator A (CAM Dept) ---
+2026-03-10 16:53:13,"Operator A (CAM Dept)",">4.20mm NPTH drills should be given in rout layer only",PASS
+2026-03-10 16:53:15,"Operator A (CAM Dept)","Inner routing clockwise and Outer routing anti-clockwise",PASS
+2026-03-10 16:53:16,"Operator A (CAM Dept)","If the inner cutout is in Round shape, drill need to be added irrespective of size",PASS
+2026-03-10 16:53:16,"Operator A (CAM Dept)","Predrill only for inner rout (Dia: Router bit size - 0.05mm)",PASS
+2026-03-10 16:53:18,"Operator A (CAM Dept)","Provide rout compensation & Compare Rout layer with outline",PASS
+2026-03-10 16:53:19,"Operator A (CAM Dept)","Copy locating holes from drill layer to rout layer",PASS
+2026-03-10 16:53:20,"Operator A (CAM Dept)","Ensure route program minimizes spindle up-down movement",PASS
+2026-03-10 16:53:21,"Operator A (CAM Dept)","For WOC programs compensate the program & verify the correctness & also ensure correctness of route program by reloading it into CAM.",PASS
+2026-03-10 16:53:24,"Operator A (CAM Dept)","Outer edge separate tool, inner rout separate tool",PASS
+2026-03-10 16:53:24,"Operator A (CAM Dept)","Pip routing direction not required",PASS
+2026-03-10 16:53:26,"Operator A (CAM Dept)","Predrill only at starting point chain routing required ",PASS
+2026-03-10 16:53:27,"Operator A (CAM Dept)","Small cutout up to 3mm use 1mm router bit only",PASS
+2026-03-10 16:53:28,"Operator A (CAM Dept)","All small box cutout only corner edges holes in drilling dept stage. Merged drill or overlaped drill not required,drill to drill minimum gap 1 mm.",PASS
+2026-03-10 16:53:31,"Operator A (CAM Dept)","All woc program predrill not required.",PASS
+2026-03-10 16:53:32,"Operator A (CAM Dept)","While predrill making time Each & tool predrill select and copy individually not at one stretch. ",PASS
+2026-03-10 16:53:32,"Operator A (CAM Dept)","Woc Outer predrill making time make outer tool separate dia (i.e 2.02) and inner 2.0mm as is to be modifiy and make predrills.",PASS
+2026-03-10 16:53:33,"Operator A (CAM Dept)","Any type of outer routing must start from rightside top corner.",PASS
+2026-03-10 16:53:34,"Operator A (CAM Dept)","Pcb to Pcb gap minimum 2.5 mm required,incase below 2 mm gap mention in programme ex T091.6 gap 1.6 only.",PASS
+2026-03-10 16:53:36,"Operator A (CAM Dept)","All step and repeat program we need x and y repeat value compulsory.",PASS
+2026-03-10 16:53:37,"Operator A (CAM Dept)","All andrew parts should be 1.05 mm x slot routing, going and return same way.",PASS
+2026-03-10 16:53:39,"Operator A (CAM Dept)","Program should be in sequence for all flipflop or any program.",PASS
+2026-03-10 16:53:40,"Operator A (CAM Dept)","Any single side PCB we need only mirror routing.",PASS
+2026-03-10 16:53:41,"Operator A (CAM Dept)","Some customer gives special tolerance ex +/- side then take avg value(verify with mech drawing).",PASS
+------------------------------------------------------------------

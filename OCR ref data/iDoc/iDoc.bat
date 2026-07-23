@@ -1,0 +1,1 @@
+X:\Ucamco\Jre\jre_11.0.2\bin\java -Xmx4g -jar X:\iDoc\iDoc.jar

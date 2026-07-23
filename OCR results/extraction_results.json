@@ -1,0 +1,14 @@
+{
+  "document": "MANUFACTIURING SHEET  FRT6203002_PCB_ORDER_SPEC_01.pdf",
+  "extractionTime": "2026-04-02T10:31:25.452541",
+  "extractionMethod": "RuleEngine",
+  "averageConfidence": 1.00,
+  "fields": [
+    {
+      "fieldName": "Certification",
+      "value": "Certified",
+      "confidence": 1.00,
+      "ruleId": "R008"
+    }
+  ]
+}

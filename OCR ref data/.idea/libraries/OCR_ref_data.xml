@@ -1,0 +1,10 @@
+<component name="libraryTable">
+  <library name="OCR ref data">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/iDoc.zip!/" />
+      <root url="jar://$PROJECT_DIR$/idoc test pdf.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

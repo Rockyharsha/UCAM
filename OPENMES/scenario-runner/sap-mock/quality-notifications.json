@@ -1,0 +1,54 @@
+{
+  "_comment": "SAP QM Quality Notifications — Ascent Circuits Plant P001",
+  "system": "SAP QM",
+  "notifications": [
+    {
+      "qnnum":      "QN-2024-78901",
+      "qmart":      "Q1",
+      "qmart_txt":  "Customer Complaint",
+      "qmtxt":      "CCL Incoming — Copper Thickness Below IPC Specification",
+      "matnr":      "CCL-FR4-1.6-CU35",
+      "maktx":      "CCL FR4 1.6mm 35µm Cu Double-Sided",
+      "charg":      "BATCH-CCL-20240718",
+      "qmdab":      "2024-07-18",
+      "aufnr":      "PO-2024-001847",
+      "arbpl":      "FQC-PACK",
+      "stat":       "OSNO",
+      "stat_txt":   "Outstanding",
+      "defect_code":"PLATING_THIN",
+      "defect_desc":"Incoming Cu weight measured at 28µm/sq on 5 samples (target: 35µm/sq). All samples below IPC-4101 /26 specification. Lot rejected.",
+      "measurements":[28.2, 27.9, 28.5, 28.1, 27.8],
+      "unit":        "µm",
+      "spec_lower":  35,
+      "vendor":      "VENDOR-CCL-001"
+    },
+    {
+      "qnnum":      "QN-2024-78902",
+      "qmart":      "Q2",
+      "qmart_txt":  "Internal Quality Notification",
+      "qmtxt":      "BBT Isolation Failure — Batch BB-2024-156",
+      "matnr":      "PCB-2L-FR4-100X80",
+      "charg":      "BB-2024-156",
+      "qmdab":      "2024-07-17",
+      "stat":       "NOTI",
+      "stat_txt":   "Notified",
+      "defect_code":"PCB_ISOLATION_FAIL",
+      "defect_desc":"5 panels failed isolation test at node 34. Measured 12MΩ vs 50MΩ minimum per IPC-6012. Root cause: layer misregistration at multilayer lamination step.",
+      "scrap_qty":   5,
+      "scrap_reason":"Layer misregistration — rework not feasible"
+    },
+    {
+      "qnnum":      "QN-2024-78889",
+      "qmart":      "Q2",
+      "qmart_txt":  "Internal Quality Notification",
+      "qmtxt":      "Plating Bath Temperature OOS — SF-FINISH Line",
+      "matnr":      "PCB-2L-FR4-100X80",
+      "qmdab":      "2024-07-16",
+      "stat":       "NOCO",
+      "stat_txt":   "Completed",
+      "defect_code":"PLATE_TEMP_OOS",
+      "defect_desc":"Bath temperature reached 62°C (spec: 45-50°C). Heater thermostat malfunction. 24 panels in bath held. Chemistry corrected. Panels re-inspected and released.",
+      "resolution":  "Thermostat replaced. Bath corrected to 48°C. 3 consecutive readings in spec. Panels released."
+    }
+  ]
+}

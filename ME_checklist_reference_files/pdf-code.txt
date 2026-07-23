@@ -1,0 +1,233 @@
+import com.itextpdf.text.BaseColor;
+import com.itextpdf.text.pdf.PdfContentByte;
+import com.lowagie.text.Document;
+import com.lowagie.text.DocumentException;
+import com.lowagie.text.Element;
+import com.lowagie.text.Font;
+import com.lowagie.text.Image;
+import com.lowagie.text.Paragraph;
+import com.lowagie.text.Phrase;
+import com.lowagie.text.pdf.ColumnText;
+import com.lowagie.text.pdf.PdfPCell;
+import com.lowagie.text.pdf.PdfPTable;
+import com.lowagie.text.pdf.PdfPageEventHelper;
+import com.lowagie.text.pdf.PdfTemplate;
+import com.lowagie.text.pdf.PdfWriter;
+
+    private static class FooterEvent extends PdfPageEventHelper {
+
+        private PdfTemplate totalPageTemplate;
+        private final Font FOOTER_FONT = new Font(Font.HELVETICA, 8, Font.NORMAL, FOOTER_COLOR);
+        private final Font FOOTER_FONT1 = new Font(Font.HELVETICA, 9, Font.NORMAL, FOOTER_COLOR1);
+
+        @Override
+        public void onEndPage(PdfWriter writer, Document document) {
+            float pageWidth = document.getPageSize().getWidth();
+            float y = 25;
+
+            // Page number "X" (then " / total" from template in onCloseDocument)
+            ColumnText.showTextAligned(
+                    writer.getDirectContent(),
+                    Element.ALIGN_LEFT,
+                    new Phrase("Page " + writer.getPageNumber(), FOOTER_FONT1),
+                    36,
+                    y,
+                    0
+            );
+            if (totalPageTemplate == null) {
+                totalPageTemplate = writer.getDirectContent().createTemplate(40, 20);
+            }
+            writer.getDirectContent().addTemplate(totalPageTemplate, 75, y);
+
+            float leftMargin = 36;
+            float rightMargin = pageWidth - 36;
+            float lineY = 38;
+
+            com.lowagie.text.pdf.PdfContentByte canvas = writer.getDirectContent();
+            canvas.setLineWidth(0.5f);
+            canvas.setColorStroke(FOOTER_COLOR);
+            canvas.moveTo(leftMargin, lineY);
+            canvas.lineTo(rightMargin, lineY);
+            canvas.stroke();
+
+            // Footer text (right-aligned)
+            ColumnText.showTextAligned(
+                    writer.getDirectContent(),
+                    Element.ALIGN_RIGHT,
+                    new Phrase(FOOTER_TEXT, FOOTER_FONT),
+                    pageWidth - 36,
+                    y,
+                    0
+            );
+        }
+
+        @Override
+        public void onCloseDocument(PdfWriter writer, Document document) {
+            if (totalPageTemplate != null) {
+                int total = writer.getPageNumber();
+                ColumnText.showTextAligned(
+                        totalPageTemplate,
+                        Element.ALIGN_LEFT,
+                        new Phrase(" / " + total, FOOTER_FONT1),
+                        0,
+                        0,
+                        0
+                );
+            }
+        }
+    }
+
+   public void generatePdfFromTable(
+            String outputPdfPath,
+            String documentTitle,
+            String documentNumber,
+            String companyLogoPath
+    ) throws Exception {
+
+        // String sql = "SELECT name, value FROM `rfq_data`.`" + jComboBox4.getSelectedItem().toString() + "` ORDER BY idvar";
+        FileOutputStream fos = new FileOutputStream(outputPdfPath);
+
+        Document document = new Document();
+        PdfWriter writer = PdfWriter.getInstance(document, fos);
+        writer.setPageEvent(new FooterEvent());
+        document.open();
+
+        // ----- Header: Company logo + Title + Document number -----
+        PdfPTable headerTable = new PdfPTable(2);
+        headerTable.setWidthPercentage(100);
+        headerTable.setSpacingAfter(20);
+
+        // Left cell: Company logo
+        PdfPCell logoCell = new PdfPCell();
+        logoCell.setBorder(0);
+        logoCell.setVerticalAlignment(Element.ALIGN_TOP);
+        if (companyLogoPath != null && !companyLogoPath.isEmpty()) {
+            try {
+                Image logo = Image.getInstance(companyLogoPath);
+                logo.scaleToFit(120, 60);
+                logoCell.addElement(logo);
+            } catch (Exception e) {
+                logoCell.addElement(new Paragraph("[Logo not found: " + companyLogoPath + "]"));
+            }
+        }
+        headerTable.addCell(logoCell);
+
+        // Right cell: Document title and document number
+        PdfPCell titleCell = new PdfPCell();
+        titleCell.setBorder(0);
+        titleCell.setHorizontalAlignment(Element.ALIGN_RIGHT);
+        titleCell.setVerticalAlignment(Element.ALIGN_TOP);
+
+        Paragraph titlePara = new Paragraph(documentTitle != null ? documentTitle : "Document");
+        titlePara.getFont().setSize(16);
+        titleCell.addElement(titlePara);
+
+        if (documentNumber != null && !documentNumber.isEmpty()) {
+            Paragraph docNumPara = new Paragraph("Document No: " + documentNumber);
+            docNumPara.getFont().setSize(10);
+            docNumPara.setSpacingBefore(4);
+            titleCell.addElement(docNumPara);
+        }
+        headerTable.addCell(titleCell);
+
+        document.add(headerTable);
+
+        // ----- Data table -----
+        BaseColor headerBg = new BaseColor(220, 230, 241);   // light blue
+        BaseColor rowBgLight = new BaseColor(242, 242, 242); // light gray
+        BaseColor rowBgWhite = BaseColor.WHITE;
+
+        PdfPTable table = new PdfPTable(2);
+        table.setWidthPercentage(100);
+        table.setSpacingBefore(10);
+
+        PdfPCell header1 = new PdfPCell(new Phrase("Name"));
+        PdfPCell header2 = new PdfPCell(new Phrase("Value"));
+        header1.setBorder(0);
+        header2.setBorder(0);
+        header1.setBackgroundColor(new Color(211, 211, 211));
+        header2.setBackgroundColor(Color.blue);
+        table.addCell(header1);
+        table.addCell(header2);
+        // document.add(table);
+
+        String sql = "SELECT * FROM rfq.rfq_grp order by gorder";
+
+        PreparedStatement ps = mysqlConn.prepareStatement(sql);
+        ResultSet rs = ps.executeQuery();
+
+        while (rs.next()) {
+
+            PdfPTable table_grp = new PdfPTable(1);
+            table_grp.setWidthPercentage(100);
+            table_grp.setSpacingBefore(10);
+            PdfPCell grp = new PdfPCell(new Phrase(rs.getString("name")));
+            String name_grp = rs.getString("name");
+            grp.setBorder(0);
+            grp.setBackgroundColor(new Color(211, 211, 211));
+            table_grp.addCell(grp);
+            document.add(table_grp);
+
+            sql = "SELECT * FROM `rfq`.`rfq_params_beta` where grp like '" + name_grp + "' and pdf like '1' order by forder";
+            //System.out.println(sql);
+            PdfPTable table_value = new PdfPTable(2);
+            table_value.setWidthPercentage(100);
+            table_value.setSpacingBefore(10);
+
+            ps = mysqlConn.prepareStatement(sql);
+            ResultSet rs_grp = ps.executeQuery();
+            while (rs_grp.next()) {
+                String var_name = rs_grp.getString("idrfqvar");
+                String var_description = rs_grp.getString("description");
+                PdfPCell grp_desc = new PdfPCell(new Phrase(var_description != null ? var_description : ""));
+                grp_desc.setBorder(0);
+                table_value.addCell(grp_desc);
+                // table_value.addCell(new Phrase(var_description != null ? var_description : ""));
+                sql = "SELECT value from `rfq_data`.`" + jComboBox4.getSelectedItem().toString() + "` where idvar like '" + var_name + "'";
+                // System.out.println(sql);
+                ps = mysqlConn.prepareStatement(sql);
+                ResultSet rs_value = ps.executeQuery();
+
+                while (rs_value.next()) {
+                    String value = rs_value.getString("value");
+
+                    PdfPCell grp_value = new PdfPCell(new Phrase(value != null ? value : ""));
+                    grp_value.setBorder(0);
+                    table_value.addCell(grp_value);
+
+                    //table_value.addCell(new Phrase(value != null ? value : ""));
+                }
+
+            }
+            document.add(table_value);
+            
+       
+            //  String name = rs.getString("idvar");
+            //  String value = rs.getString("value");
+            //  table.addCell(new Phrase(name != null ? name : ""));
+            //  table.addCell(new Phrase(value != null ? value : ""));
+        }
+
+            PdfPTable table_sum = new PdfPTable(1);
+            table_sum.setWidthPercentage(100);
+            table_sum.setSpacingBefore(10);
+           
+            PdfPCell sum = new PdfPCell(new Phrase( "-------------------------------------------------------------------------------------------------------------------------------"));
+            sum.setBorder(0);
+            table_sum.addCell(sum);
+            
+            sum = new PdfPCell(new Phrase( "NR -> Not Required\n All Values are in MM"));
+            sum.setBorder(0);
+            sum.setBackgroundColor(new Color(211, 211, 211));
+            table_sum.addCell(sum);
+            
+            sum = new PdfPCell(new Phrase(            "-------------------------------------------------------------------------------------------------------------------------------"));
+            sum.setBorder(0);
+            table_sum.addCell(sum);
+            
+            
+            document.add(table_sum);
+
+        document.close();
+
+    }

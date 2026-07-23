@@ -1,0 +1,10 @@
+<component name="libraryTable">
+  <library name="iDoc">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/iDoc/iDocBeta.jar!/" />
+      <root url="jar://$PROJECT_DIR$/iDoc/iDoc.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

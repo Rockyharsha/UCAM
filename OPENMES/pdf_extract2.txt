@@ -1,0 +1,124 @@
+﻿13433 chars total
+ormly over the entire PCB, 
+including hole walls before circuit pattern 
+formation to make the whole panel conductive
+CU is plated only on the required circuit areas, 
+as 1st photoresist is applied and patterened to 
+expose only on tracks, hole and pad areas, CU 
+is plated only on these exposed regions
+Simple and cost effcetive but it can lead to CU 
+thinning inside holes 
+Better control over track thickness
+Cu plating before imaging
+Cu is deposited only on circuit features after 
+imaging
+Panel Plating
+Pattern Plating
+Cu plating
+Photo Printing(OL)
+PhotoPrinting
+Cu Plating and tin plating
+DES
+SES
+OL AOI
+OL AOI
+PISM & 2nd PSIM/ Curing
+PISM
+6
+J.
+AOI->based on light reflection and wavelength it is inspected for defects 
+ΓÇó LP expose 
+ΓÇó Photo-print expose 
+K. PISM 
+A. Solder mask 
+ΓÇó Protective insulating layer from/after 
+DES process the cleaned panels are 
+loaded into the vertical or horzonatal 
+coater, where it covers both sides of the 
+panel with the help of a squeezy coated 
+with soldermask paste. 
+ΓÇó This is done after checking the 
+alignment of the board with holes with a 
+machine. 
+ΓÇó Uv printer, imaged panels are 
+developed, tat strips off unhardened & 
+unwanted resist, dry it with curing. 
+ΓÇó Solder paste-> 90 perc tin, silve Cu + 10 
+perc flux(removes oxide. 
+B. Defects seen: 
+ΓÇó SM peeling 
+ΓÇó Sm oxidan 
+ΓÇó Sm misalignment 
+ΓÇó Pin holes/ bubbles 
+ΓÇó Uneven mask 
+ΓÇó Colors of solder mask-> mostly green, black, white, blue, pink like these 
+ΓÇó These colours can have various shades 
+ΓÇó Modules 
+ΓÇó Unloader- detect fidissure??, for aligning with the plugging holes where ink will go thru 
+ΓÇó Printing-  
+ΓÇó Squeezy-  
+ΓÇó Pr 
+ΓÇó Angle- 
+ΓÇó Distance btwn board and screen mesh height- some mm of distance 
+ΓÇó Conveyor spd 
+ΓÇó Pneumatic pr-> drying/unexpose (photo-print) 
+ΓÇó 1percent sodm carbont- temp/pr sensitve 
+ΓÇó Will etch out SM 
+ΓÇó Final curing 60-150 deg c 
+ΓÇó Here SM where gases cld be trapped under it will try to esacpe so curing to evaporate 
+them 
+ΓÇó Developing automated machine-> alignment-> photofilm 
+L.
+Legend printing- inside clean room with 21-22 degree celsius 
+ΓÇó AGV 
+PISM Expose
+PISM exposing
+Legend Printing/Step Curing(UV light Expose
+Thermal Legend Printing
+CNC routing
+CNC Routing
+BBT
+BBT
+OSP
+Surface finish-> Immersive Tin
+FQC/Packing
+FQC/Packing
+Panel Plating
+Pattern Plating
+7
+ΓÇó Ink jet machine(new automated) 
+ΓÇó Conveyor spd 
+ΓÇó UV curing energy 
+ΓÇó + & - ve pr- where -ve, -ve will hold the droplet from nozzle and +ve will drop it to 
+control ink dropping 
+ΓÇó Line width: 6-18 
+ΓÇó Drying-> 80 degree c, 45 mins-> coveyor spd and temp 
+ΓÇó Tztek-> automated photoprinting 
+ΓÇó UV enrergy 
+ΓÇó Mixing ratio 
+ΓÇó 365/385/405nm Photoreacn 
+ΓÇó Compensated for light scattering 
+M. ENIG surface finishes and coating 
+A. Electroless Nickel & Immersive Gold 
+ΓÇó Cleaner-> microetch->water rinse-> activator->nickel plated for protection-> 
+IG(0.04-0.12micron) to prevent corrosion 
+ΓÇó Parameters 
+ΓÇó PH- soln takne to lab to checking, every 2hrs and 4hrs for nickel(4.8-5.3ph) and 
+AU(5-5.8ph) respectively. 
+B. OSP(organic solvent ) 
+ΓÇó Preclean->water rinse->degreasing->water rinse->microetch->water rinse->pre 
+dip->OSP->drying-> rinse 
+C. Immersive Tin: 
+ΓÇó Bigger baths as tin deposits takes time as it can react with CU 
+D. LFHAL(lead free Hot air leveling) 
+ΓÇó 99 percent SN+1perc CU+other metals 
+ΓÇó Temp-270 deg c 
+E. Leaded HAL: 
+ΓÇó 63 perc sn +37perc PB 
+ΓÇó Temp:250 deg c 
+N. CNC routing 
+O. BBT 
+P.
+FQC/Packing
+8
+
